@@ -38,9 +38,11 @@ This repository is governed by formal Software Configuration Management processe
 |:---|:---:|:---|
 | [**Software Configuration Management Plan (SCMP)**](docs/SCMP.md) | `DOC-003` | Primary SCM governing standard defining CM organization, procedures, baseline schedules, change control, surveillance, and audits. |
 | [**Configuration Identification Document**](docs/CONFIGURATION_IDENTIFICATION.md) | `DOC-004` | Complete CI identification specification detailing criteria, taxonomy, storage layout, change tracking, versioning rules, and the master inventory table. |
-| [**Configuration Item Inventory (CSV)**](docs/CI_INVENTORY.csv) | `REL-002` | Machine-readable master inventory register tracking all 24 identified configuration items, locations, versions, statuses, and baseline associations. |
+| [**Configuration Item Inventory (CSV)**](docs/CI_INVENTORY.csv) | `REL-002` | Machine-readable master inventory register tracking all 25 identified configuration items, locations, versions, statuses, and baseline associations. |
 | [**CI Naming & Versioning Conventions**](docs/CI_NAMING_CONVENTIONS.md) | `DOC-005` | Formal standards for CI identifiers (`CATEGORY-NUMBER`), file/folder naming, SemVer 2.0.0, Git branch conventions, and Conventional Commits. |
 | [**Initial Configuration Baseline Record**](docs/INITIAL_CONFIGURATION_BASELINE.md) | `REL-001` | Formal record establishing **Baseline BL-001** (Initial Configuration Identification Baseline), including Git commit reference and baseline freeze sign-off. |
+| [**Software Requirements Specification (SRS)**](docs/REQUIREMENTS.md) | `REQ-001` | Functional and non-functional requirements for the prototype login, hotel catalog dashboard, room booking, and `localStorage` persistence. |
+| [**UI Mockups & Navigation Flow**](docs/design/UI_NAVIGATION_FLOW.md) | `DES-001` | Screen transition flow and wireframe mockups for Login, Dashboard, and Room Booking modal. |
 
 ---
 
@@ -49,20 +51,31 @@ This repository is governed by formal Software Configuration Management processe
 ```text
 multi-hotel-booking-scm/
 ├── README.md                           # Project overview, team members, and repository guide
-├── docs/                               # SCM Governance & Documentation
+├── .gitignore                          # Git ignore rules
+├── index.html                          # Application HTML entry shell
+├── package.json                        # Node.js manifest and build scripts
+├── docs/                               # SCM Governance, Requirements, & Design
 │   ├── SCMP.md                         # Software Configuration Management Plan
 │   ├── CONFIGURATION_IDENTIFICATION.md # Configuration Identification Document
 │   ├── CI_INVENTORY.csv                # Master Configuration Item Inventory Register
 │   ├── CI_NAMING_CONVENTIONS.md        # Naming & Versioning Standards
-│   └── INITIAL_CONFIGURATION_BASELINE.md # Baseline BL-001 Record
-├── src/                                # (Planned) React application source code
-│   ├── components/                     # Reusable React UI components
-│   ├── pages/                          # View pages (Login, Dashboard, Booking)
-│   ├── data/                           # Static sample datasets (hotels.json)
-│   ├── styles/                         # CSS stylesheets
-│   └── utils/                          # Helper utilities (localStorage wrapper)
-├── tests/                              # (Planned) Test cases and verification reports
-└── package.json                        # (Planned) Node.js manifest and build scripts
+│   ├── INITIAL_CONFIGURATION_BASELINE.md # Baseline BL-001 Record
+│   ├── REQUIREMENTS.md                 # Software Requirements Specification
+│   └── design/
+│       └── UI_NAVIGATION_FLOW.md       # UI mockups and navigation flow
+├── src/                                # React application source skeleton
+│   ├── main.jsx                        # Application bootstrap entry point
+│   ├── App.jsx                         # Root application shell
+│   ├── components/                     # Reusable React UI components (BookingModal.jsx)
+│   ├── pages/                          # View pages (Login.jsx, Dashboard.jsx)
+│   ├── data/                           # Static sample dataset (hotels.json)
+│   ├── styles/                         # CSS stylesheets (index.css, App.css)
+│   └── utils/                          # Helper utilities (storage.js)
+├── tests/                              # Test cases and execution report templates
+│   ├── TEST_CASES.md                   # Functional test cases specification
+│   └── TEST_REPORT.md                  # Test execution log template
+└── releases/                           # Release packages and release notes (v1.0, v1.1)
+    └── README.md                       # Releases directory guide
 ```
 
 ---

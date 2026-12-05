@@ -169,11 +169,12 @@ SCM requires clear organizational assignment of responsibility for each CI to pr
 All configuration items are stored in a centralized Git repository. The directory hierarchy reflects functional categorization and separates documentation, source code, mock data, and test records:
 
 ```text
-multi-hotel-booking/ (Repository Root)
+multi-hotel-booking-scm/ (Repository Root)
 ├── .gitignore                          [CFG-003: Git ignore filters]
+├── index.html                          [SRC-001: HTML entry shell]
 ├── package.json                        [CFG-001: Node manifest & dependencies]
-├── package-lock.json                   [CFG-002: Deterministic lockfile]
-├── vite.config.js                      [CFG-004: Vite bundler configuration]
+├── package-lock.json                   [CFG-002: Deterministic lockfile (Planned)]
+├── vite.config.js                      [CFG-004: Vite bundler configuration (Planned)]
 ├── README.md                           [DOC-001: Project overview & setup]
 ├── docs/                               [Documentation & SCM Governance]
 │   ├── SCMP.md                         [DOC-003: Software Configuration Management Plan]
@@ -182,12 +183,10 @@ multi-hotel-booking/ (Repository Root)
 │   ├── INITIAL_CONFIGURATION_BASELINE.md [REL-001: Initial Baseline BL-001 Record]
 │   ├── CI_INVENTORY.csv                [REL-002: Master CI Inventory Register]
 │   ├── REQUIREMENTS.md                 [REQ-001: Software Requirements Specification]
-│   ├── USER_GUIDE.md                   [DOC-002: Prototype User Demonstration Guide]
+│   ├── USER_GUIDE.md                   [DOC-002: Prototype User Guide (Planned)]
 │   └── design/                         [Design & Modeling Artifacts]
 │       ├── UI_NAVIGATION_FLOW.md       [DES-001: UI wireframes and navigation flow]
-│       └── ARCHITECTURE_OVERVIEW.md    [DES-002: Architecture & state specification]
-├── public/                             [Public Static Web Assets]
-│   └── favicon.ico                     [Browser icon]
+│       └── ARCHITECTURE_OVERVIEW.md    [DES-002: Architecture specification (Planned)]
 ├── src/                                [React Application Source Root]
 │   ├── main.jsx                        [SRC-001: Application bootstrap entry point]
 │   ├── App.jsx                         [SRC-001: Root component & layout container]
@@ -203,15 +202,17 @@ multi-hotel-booking/ (Repository Root)
 │   │   └── App.css                     [SRC-005: Application-wide component styles]
 │   └── utils/                          [Utility Modules]
 │       └── storage.js                  [DAT-002: Browser localStorage helper utility]
-└── tests/                              [Verification & Testing Artifacts]
-    ├── TEST_CASES.md                   [TST-001: Functional test cases specification]
-    └── TEST_REPORT.md                  [TST-002: Test execution log & audit report]
+├── tests/                              [Verification & Testing Artifacts]
+│   ├── TEST_CASES.md                   [TST-001: Functional test cases specification]
+│   └── TEST_REPORT.md                  [TST-002: Test execution log & audit report]
+└── releases/                           [Release Packages & Notes]
+    └── README.md                       [REL-003: Release directory guide]
 ```
 
 ### 7.1 Separation of Existing vs. Planned Artifacts
-To ensure complete transparency during the initial phase of the project:
-- **Existing Artifacts (Established in Baseline BL-001):** The core SCM documentation suite (`docs/SCMP.md`, `docs/CONFIGURATION_IDENTIFICATION.md`, `docs/CI_NAMING_CONVENTIONS.md`, `docs/INITIAL_CONFIGURATION_BASELINE.md`, and `docs/CI_INVENTORY.csv`).
-- **Planned Artifacts (Scheduled for Iterative Implementation):** React source files (`src/*`), static mock data (`src/data/hotels.json`), build manifests (`package.json`), test documentation (`tests/*`), and user guides (`docs/USER_GUIDE.md`). These are mapped to their intended paths but are explicitly marked as *Planned* with version *Not Yet Established*.
+To ensure complete transparency across project milestones:
+- **Existing Artifacts (Governance, Requirements, Design Mockups, & Repo Skeleton):** The core SCM documentation suite (`docs/`), `README.md`, `docs/REQUIREMENTS.md`, `docs/design/UI_NAVIGATION_FLOW.md`, `.gitignore`, `package.json`, `index.html`, initial `src/` skeleton modules, `src/data/hotels.json`, `tests/` templates, and `releases/README.md`.
+- **Planned Artifacts (Scheduled for Later Implementation & Baselines):** Full prototype integration logic, `package-lock.json`, `vite.config.js`, `docs/design/ARCHITECTURE_OVERVIEW.md`, `docs/USER_GUIDE.md`, and completed test execution results. These are mapped to their intended paths and marked as *Planned* with version *Not Yet Established*.
 
 ---
 
@@ -288,30 +289,31 @@ The following table provides the human-readable master inventory of all software
 
 | CI ID | CI Name | Category | Description | Repository Location | Lifecycle Status | Current Version | Responsible Role | Baseline Status |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| **REQ-001** | Software Requirements Specification (SRS) | Requirements | Defines functional requirements for login demo, hotel list dashboard, room booking action, and localStorage persistence. | `docs/REQUIREMENTS.md` | Planned | Not Yet Established | Project Manager / Analyst | Pending (BL-002) |
-| **DES-001** | UI Navigation Flow and Wireframes | Design | Visual wireframes, page structure layout, and transition flow for login, hotel catalog, and booking modal. | `docs/design/UI_NAVIGATION_FLOW.md` | Planned | Not Yet Established | UI/UX Designer / Developer | Pending (BL-002) |
+| **REQ-001** | Software Requirements Specification (SRS) | Requirements | Defines functional requirements for login demo, hotel list dashboard, room booking action, and localStorage persistence. | `docs/REQUIREMENTS.md` | Existing | 1.0.0 | Project Manager / Analyst | Included (BL-002) |
+| **DES-001** | UI Navigation Flow and Wireframes | Design | Visual wireframes, page structure layout, and transition flow for login, hotel catalog, and booking modal. | `docs/design/UI_NAVIGATION_FLOW.md` | Existing | 1.0.0 | UI/UX Designer / Developer | Included (BL-002) |
 | **DES-002** | Frontend Architecture and State Specification | Design | Defines React component hierarchy, state flow, props contracts, and browser localStorage data management. | `docs/design/ARCHITECTURE_OVERVIEW.md` | Planned | Not Yet Established | Architect / Lead Developer | Pending (BL-002) |
-| **SRC-001** | Application Entry Point and Root Container | Source Code | Application bootstrap, React DOM root mounting, routing shell, and primary application layout container. | `src/main.jsx`, `src/App.jsx` | Planned | Not Yet Established | Frontend Developer | Pending (BL-003) |
-| **SRC-002** | Login and Authentication Demonstration Page | Source Code | React component demonstrating simulated user login, credential validation, and authenticated session state. | `src/pages/Login.jsx` | Planned | Not Yet Established | Frontend Developer | Pending (BL-003) |
-| **SRC-003** | Hotel Catalog Dashboard Page | Source Code | React dashboard displaying list of hotels, room availability badges, pricing, and booking action triggers. | `src/pages/Dashboard.jsx` | Planned | Not Yet Established | Frontend Developer | Pending (BL-003) |
-| **SRC-004** | Room Booking Interaction Component | Source Code | Interactive modal/form capturing guest booking details, date selection, room type, and triggering localStorage save. | `src/components/BookingModal.jsx` | Planned | Not Yet Established | Frontend Developer | Pending (BL-003) |
-| **SRC-005** | Global Application Stylesheets | Source Code | CSS design tokens, responsive layout rules, form styling, and visual theme presentation rules. | `src/styles/App.css`, `src/styles/index.css` | Planned | Not Yet Established | Frontend Developer | Pending (BL-003) |
+| **SRC-001** | Application Entry Point and Root Container | Source Code | Application HTML shell, React DOM root mounting, and primary application layout container skeleton. | `index.html`, `src/main.jsx`, `src/App.jsx` | Existing | 0.1.0 | Frontend Developer | Pending (BL-003) |
+| **SRC-002** | Login and Authentication Demonstration Page | Source Code | React component skeleton demonstrating simulated user login, credential validation, and authenticated session state. | `src/pages/Login.jsx` | Existing | 0.1.0 | Frontend Developer | Pending (BL-003) |
+| **SRC-003** | Hotel Catalog Dashboard Page | Source Code | React dashboard skeleton displaying list of hotels, room availability badges, pricing, and booking action triggers. | `src/pages/Dashboard.jsx` | Existing | 0.1.0 | Frontend Developer | Pending (BL-003) |
+| **SRC-004** | Room Booking Interaction Component | Source Code | Interactive modal/form skeleton capturing guest booking details, date selection, room type, and triggering localStorage save. | `src/components/BookingModal.jsx` | Existing | 0.1.0 | Frontend Developer | Pending (BL-003) |
+| **SRC-005** | Global Application Stylesheets | Source Code | CSS design tokens, responsive layout rules, form styling, and visual theme presentation rules. | `src/styles/App.css`, `src/styles/index.css` | Existing | 0.1.0 | Frontend Developer | Pending (BL-003) |
 | **DB-001** | Relational Database Schemas and Migration Scripts | Database Schemas & Scripts | Production SQL DDL/DML scripts and database schemas. Evaluated as Not Applicable: project scope is strictly client-side React with localStorage. | Not Applicable | Not Applicable | Not Applicable | Database Administrator | Not Applicable |
-| **DAT-001** | Sample Hotel Catalog Dataset | Data-related Artifacts | Static JSON dataset containing initial demonstration hotels, room types, pricing, amenities, and availability. | `src/data/hotels.json` | Planned | Not Yet Established | Data Analyst / Developer | Pending (BL-003) |
-| **DAT-002** | Browser LocalStorage Booking Schema Specification | Data-related Artifacts | Specification and JavaScript utility module defining the schema and CRUD operations for demonstration booking records in localStorage. | `src/utils/storage.js` | Planned | Not Yet Established | Lead Developer | Pending (BL-003) |
-| **TST-001** | Functional Test Cases Specification | Test Cases & Reports | Test scenarios, manual test steps, and acceptance criteria for login demo, hotel browsing, room booking, and localStorage. | `tests/TEST_CASES.md` | Planned | Not Yet Established | Test Engineer | Pending (BL-004) |
-| **TST-002** | Test Execution Log and Verification Report | Test Cases & Reports | Test execution logs, pass/fail verification results, defect tracking records, and baseline verification sign-offs. | `tests/TEST_REPORT.md` | Planned | Not Yet Established | Test Engineer | Pending (BL-004) |
-| **CFG-001** | Node.js Package Manifest | Configuration Files | NPM package configuration defining project metadata, build scripts (dev, build, preview), and React/Vite dependencies. | `package.json` | Planned | Not Yet Established | Configuration Manager | Pending (BL-003) |
+| **DAT-001** | Sample Hotel Catalog Dataset | Data-related Artifacts | Static JSON dataset containing initial demonstration hotels, room types, pricing, amenities, and availability. | `src/data/hotels.json` | Existing | 1.0.0 | Data Analyst / Developer | Pending (BL-003) |
+| **DAT-002** | Browser LocalStorage Booking Schema Specification | Data-related Artifacts | JavaScript utility module defining the schema and CRUD operations for demonstration booking records in localStorage. | `src/utils/storage.js` | Existing | 0.1.0 | Lead Developer | Pending (BL-003) |
+| **TST-001** | Functional Test Cases Specification | Test Cases & Reports | Test scenarios, manual test steps, and acceptance criteria for login demo, hotel browsing, room booking, and localStorage. | `tests/TEST_CASES.md` | Existing | 1.0.0 | Test Engineer | Pending (BL-004) |
+| **TST-002** | Test Execution Log and Verification Report | Test Cases & Reports | Test execution logs, pass/fail verification results, defect tracking records, and baseline verification sign-offs. | `tests/TEST_REPORT.md` | Existing | 1.0.0 | Test Engineer | Pending (BL-004) |
+| **CFG-001** | Node.js Package Manifest | Configuration Files | NPM package configuration defining project metadata, build scripts (dev, build, preview), and React/Vite dependencies. | `package.json` | Existing | 0.1.0 | Configuration Manager | Pending (BL-003) |
 | **CFG-002** | Dependency Lockfile | Configuration Files | Deterministic lockfile pinning exact versions, package hashes, and dependency trees for reproducible builds. | `package-lock.json` | Planned | Not Yet Established | Configuration Manager | Pending (BL-003) |
-| **CFG-003** | Git Version Control Ignore Rules | Configuration Files | Ignore filters preventing tracking of node_modules, build outputs, local cache files, and IDE settings. | `.gitignore` | Planned | Not Yet Established | Configuration Manager | Pending (BL-001) |
+| **CFG-003** | Git Version Control Ignore Rules | Configuration Files | Ignore filters preventing tracking of node_modules, build outputs, local cache files, and IDE settings. | `.gitignore` | Existing | 1.0.0 | Configuration Manager | Included (BL-001) |
 | **CFG-004** | Frontend Bundler Build Configuration | Configuration Files | Vite/bundler configuration file controlling build settings, module aliases, and dev-server parameters. | `vite.config.js` | Planned | Not Yet Established | Configuration Manager | Pending (BL-003) |
-| **DOC-001** | Project README and Setup Guide | User Documentation | Project introduction, prerequisites, local setup instructions, repository structure, and execution walkthrough. | `README.md` | Existing | 1.0.0 | Project Manager / Writer | Included (BL-001) |
+| **DOC-001** | Project README and Setup Guide | User Documentation | Project introduction, Group 7 member details, repository structure, and SCM links. | `README.md` | Existing | 1.1.0 | Project Manager / Writer | Included (BL-001) |
 | **DOC-002** | Prototype User and Demonstration Guide | User Documentation | Comprehensive user guide walking instructors and evaluators through testing login, hotel browsing, and room booking. | `docs/USER_GUIDE.md` | Planned | Not Yet Established | Technical Writer | Pending (BL-005) |
-| **DOC-003** | Software Configuration Management Plan (SCMP) | SCM Documentation | Primary SCM governing standard defining CM organization, procedures, baseline schedule, change control, and audits. | `docs/SCMP.md` | Existing | 1.0.0 | Configuration Manager | Included (BL-001) |
-| **DOC-004** | Configuration Identification Document | SCM Documentation | Official specification of CI identification criteria, categories, storage layout, tracking, and baseline mechanisms. | `docs/CONFIGURATION_IDENTIFICATION.md` | Existing | 1.0.0 | Configuration Manager | Included (BL-001) |
+| **DOC-003** | Software Configuration Management Plan (SCMP) | SCM Documentation | Primary SCM governing standard defining CM organization, procedures, baseline schedule, change control, and audits. | `docs/SCMP.md` | Existing | 1.1.0 | Configuration Manager | Included (BL-001) |
+| **DOC-004** | Configuration Identification Document | SCM Documentation | Official specification of CI identification criteria, categories, storage layout, tracking, and baseline mechanisms. | `docs/CONFIGURATION_IDENTIFICATION.md` | Existing | 1.1.0 | Configuration Manager | Included (BL-001) |
 | **DOC-005** | CI Naming Conventions and Versioning Standards | SCM Documentation | Formal rules governing CI identifier formats, file/folder naming, semantic versioning, Git branch workflows, and commit messages. | `docs/CI_NAMING_CONVENTIONS.md` | Existing | 1.0.0 | Configuration Manager | Included (BL-001) |
 | **REL-001** | Initial Project Configuration Baseline Record | Release & Baseline Records | Formal record establishing Baseline BL-001 (Initial Configuration Identification Baseline), with Git commit reference and audit sign-off. | `docs/INITIAL_CONFIGURATION_BASELINE.md` | Existing | 1.0.0 | Configuration Manager / PM | Included (BL-001) |
-| **REL-002** | Configuration Item Inventory Register | Release & Baseline Records | Controlled master inventory CSV register listing all identified configuration items, locations, lifecycle states, and baselines. | `docs/CI_INVENTORY.csv` | Existing | 1.0.0 | Configuration Manager | Included (BL-001) |
+| **REL-002** | Configuration Item Inventory Register | Release & Baseline Records | Controlled master inventory CSV register listing all identified configuration items, locations, lifecycle states, and baselines. | `docs/CI_INVENTORY.csv` | Existing | 1.1.0 | Configuration Manager | Included (BL-001) |
+| **REL-003** | Releases Directory Guide | Release & Baseline Records | Directory guide reserving `/releases` for Release v1.0 and Release v1.1 packages and release notes. | `releases/README.md` | Existing | 1.0.0 | Configuration Manager | Pending (BL-005) |
 
 ---
 
