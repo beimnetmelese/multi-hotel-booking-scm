@@ -1,0 +1,38 @@
+[
+  {
+    "id": "HTL-001",
+    "name": "Skylight Grand Hotel",
+    "city": "Addis Ababa",
+    "rating": 4.8,
+    "available": true,
+    "amenities": ["Wi-Fi", "Breakfast", "Airport Shuttle"],
+    "rooms": [
+      { "type": "Standard", "pricePerNight": 120, "availableCount": 6 },
+      { "type": "Deluxe", "pricePerNight": 180, "availableCount": 3 }
+    ]
+  },
+  {
+    "id": "HTL-002",
+    "name": "Kuriftu Resort & Spa",
+    "city": "Bishoftu",
+    "rating": 4.7,
+    "available": true,
+    "amenities": ["Lake View", "Spa", "Pool", "Wi-Fi"],
+    "rooms": [
+      { "type": "Lake View", "pricePerNight": 150, "availableCount": 4 },
+      { "type": "Presidential Suite", "pricePerNight": 260, "availableCount": 1 }
+    ]
+  },
+  {
+    "id": "HTL-003",
+    "name": "Haile Resort Hawassa",
+    "city": "Hawassa",
+    "rating": 4.6,
+    "available": true,
+    "amenities": ["Pool", "Gym", "Wi-Fi", "Restaurant"],
+    "rooms": [
+      { "type": "Standard", "pricePerNight": 110, "availableCount": 8 },
+      { "type": "Executive", "pricePerNight": 170, "availableCount": 2 }
+    ]
+  }
+]
