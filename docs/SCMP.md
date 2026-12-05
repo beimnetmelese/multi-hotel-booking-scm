@@ -138,25 +138,38 @@ The GitHub repository is the official source repository. A suggested structure i
 
 
 ```text
-multi-hotel-booking/
-├── public/
+multi-hotel-booking-scm/
+├── docs/
+│   ├── SCMP.md
+│   ├── CONFIGURATION_IDENTIFICATION.md
+│   ├── CI_INVENTORY.csv
+│   ├── CI_NAMING_CONVENTIONS.md
+│   ├── INITIAL_CONFIGURATION_BASELINE.md
+│   ├── REQUIREMENTS.md
+│   └── design/
+│       └── UI_NAVIGATION_FLOW.md
 ├── src/
 │   ├── components/
+│   │   └── BookingModal.jsx
 │   ├── pages/
 │   │   ├── Login.jsx
-│   │   ├── Dashboard.jsx
-│   │   └── Booking.jsx
+│   │   └── Dashboard.jsx
 │   ├── data/
 │   │   └── hotels.json
 │   ├── styles/
+│   │   ├── index.css
+│   │   └── App.css
+│   ├── utils/
+│   │   └── storage.js
 │   ├── App.jsx
 │   └── main.jsx
 ├── tests/
-├── docs/
-│   ├── SCMP.docx
-│   └── SCMP.md
+│   ├── TEST_CASES.md
+│   └── TEST_REPORT.md
+├── releases/
+│   └── README.md
+├── index.html
 ├── package.json
-├── package-lock.json
 ├── README.md
 └── .gitignore
 ```
@@ -319,3 +332,4 @@ This SCMP establishes a proportionate configuration-management process for the R
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | November 2026 | Initial project-specific SCMP |
+| 1.1 | December 2026 | Updated Section 7.1 repository structure to include `/releases`, `/tests`, and documentation paths for Deliverable 3 |
