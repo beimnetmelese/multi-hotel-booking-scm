@@ -3,7 +3,7 @@
 ### SOFTWARE CONFIGURATION MANAGEMENT (SCM) TOOL IDENTIFICATION AND DEMONSTRATION
 ### GROUP 7
 
-**Configuration Item ID:** `DOC-007` (Markdown companion to `DOC-006`: `docs/SCM Selected Tool.pdf`)  
+**Configuration Item ID:** `DOC-007` (Supersedes retired binary `DOC-006`)  
 **Version:** 1.0.0  
 
 ---
