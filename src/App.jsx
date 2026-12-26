@@ -1,15 +1,32 @@
+import { useState } from 'react';
+import Login from './pages/Login.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import { getDemoSession, clearDemoSession } from './utils/storage.js';
 import './styles/App.css';
 
 /**
  * Root application shell (CI: SRC-001).
- * Skeleton placeholder established for Deliverable 3 repository setup.
- * Full prototype workflow will be integrated in Baseline 2.
+ * Coordinates demonstration authentication state and page switching.
  */
 export default function App() {
+  const [currentUser, setCurrentUser] = useState(() => getDemoSession());
+
+  const handleLogin = (username) => {
+    setCurrentUser(username);
+  };
+
+  const handleLogout = () => {
+    clearDemoSession();
+    setCurrentUser(null);
+  };
+
   return (
-    <main className="app-shell">
-      <h1>Multi-Hotel Booking and Management Platform</h1>
-      <p>SCM Prototype Repository Skeleton (AASTU Group 7)</p>
-    </main>
+    <div className="app-container">
+      {currentUser ? (
+        <Dashboard user={currentUser} onLogout={handleLogout} />
+      ) : (
+        <Login onLogin={handleLogin} />
+      )}
+    </div>
   );
 }

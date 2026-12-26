@@ -22,3 +22,6 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local teammate handoff exports (kept untracked; teammates push via their own branches)
+team-handoff/
