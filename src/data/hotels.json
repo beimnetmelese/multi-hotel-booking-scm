@@ -5,7 +5,7 @@
     "city": "Addis Ababa",
     "rating": 4.8,
     "available": true,
-    "amenities": ["Wi-Fi", "Breakfast", "Airport Shuttle"],
+    "amenities": ["Wi-Fi", "Breakfast", "Airport Shuttle", "Gym"],
     "rooms": [
       { "type": "Standard", "pricePerNight": 120, "availableCount": 6 },
       { "type": "Deluxe", "pricePerNight": 180, "availableCount": 3 }
@@ -33,6 +33,18 @@
     "rooms": [
       { "type": "Standard", "pricePerNight": 110, "availableCount": 8 },
       { "type": "Executive", "pricePerNight": 170, "availableCount": 2 }
+    ]
+  },
+  {
+    "id": "HTL-004",
+    "name": "Blue Nile Lodge",
+    "city": "Bahir Dar",
+    "rating": 4.5,
+    "available": true,
+    "amenities": ["Lake Tana View", "Breakfast", "Wi-Fi", "Garden"],
+    "rooms": [
+      { "type": "Standard", "pricePerNight": 95, "availableCount": 5 },
+      { "type": "Suite", "pricePerNight": 160, "availableCount": 2 }
     ]
   }
 ]
