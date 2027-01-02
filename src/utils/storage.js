@@ -17,7 +17,22 @@ export function getBookings() {
 
 export function saveBooking(booking) {
   const existing = getBookings();
-  const next = [...existing, { ...booking, id: `BKG-${Date.now()}` }];
+  const next = [
+    ...existing,
+    {
+      ...booking,
+      id: `BKG-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    },
+  ];
+  localStorage.setItem(BOOKINGS_KEY, JSON.stringify(next));
+  return next;
+}
+
+// CR-003: Remove a saved booking from browser localStorage
+export function deleteBooking(bookingId) {
+  const existing = getBookings();
+  const next = existing.filter((item) => item.id !== bookingId);
   localStorage.setItem(BOOKINGS_KEY, JSON.stringify(next));
   return next;
 }
