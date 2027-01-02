@@ -38,11 +38,16 @@ This repository is governed by formal Software Configuration Management processe
 |:---|:---:|:---|
 | [**Software Configuration Management Plan (SCMP)**](docs/SCMP.md) | `DOC-003` | Primary SCM governing standard defining CM organization, procedures, baseline schedules, change control, surveillance, and audits. |
 | [**Configuration Identification Document**](docs/CONFIGURATION_IDENTIFICATION.md) | `DOC-004` | Complete CI identification specification detailing criteria, taxonomy, storage layout, change tracking, versioning rules, and the master inventory table. |
-| [**Configuration Item Inventory (CSV)**](docs/CI_INVENTORY.csv) | `REL-002` | Machine-readable master inventory register tracking all 25 identified configuration items, locations, versions, statuses, and baseline associations. |
+| [**Configuration Item Inventory (CSV)**](docs/CI_INVENTORY.csv) | `REL-002` | Machine-readable master inventory register tracking all 38 identified configuration items, locations, versions, statuses, and baseline associations. |
 | [**CI Naming & Versioning Conventions**](docs/CI_NAMING_CONVENTIONS.md) | `DOC-005` | Formal standards for CI identifiers (`CATEGORY-NUMBER`), file/folder naming, SemVer 2.0.0, Git branch conventions, and Conventional Commits. |
 | [**Initial Configuration Baseline Record**](docs/INITIAL_CONFIGURATION_BASELINE.md) | `REL-001` | Formal record establishing **Baseline BL-001** (Initial Configuration Identification Baseline), including Git commit reference and baseline freeze sign-off. |
 | [**Software Requirements Specification (SRS)**](docs/REQUIREMENTS.md) | `REQ-001` | Functional and non-functional requirements for the prototype login, hotel catalog dashboard, room booking, and `localStorage` persistence. |
 | [**UI Mockups & Navigation Flow**](docs/design/UI_NAVIGATION_FLOW.md) | `DES-001` | Screen transition flow and wireframe mockups for Login, Dashboard, and Room Booking modal. |
+| [**Change Control (CR Form, CR-001..003, Log)**](docs/CHANGE_LOG.md) | `DOC-012` | Change Request process log tracking `CR-001`, `CR-002`, and `CR-003` alongside [`CHANGE_REQUEST_FORM.md`](docs/CHANGE_REQUEST_FORM.md). |
+| [**Baseline 1 & Baseline 2 Records**](docs/baselines/BASELINE_BL2_RECORD.md) | `REL-004`/`REL-005` | One-page baseline records for `BL1` ([`BASELINE_BL1_RECORD.md`](docs/baselines/BASELINE_BL1_RECORD.md)) and `BL2` ([`BASELINE_BL2_RECORD.md`](docs/baselines/BASELINE_BL2_RECORD.md)). |
+| [**Release Notes (v1.0 & v1.1)**](releases/RELEASE_NOTES_v1.1.md) | `REL-006`/`REL-007` | Release notes for [`v1.0`](releases/RELEASE_NOTES_v1.0.md) and [`v1.1`](releases/RELEASE_NOTES_v1.1.md). |
+| [**Configuration Audit Report (PCA & FCA)**](docs/CONFIGURATION_AUDIT_REPORT.md) | `DOC-013` | Physical and Functional Configuration Audit verifying repository structure, naming, versions, build, and CR implementation. |
+| [**Final Project Report**](docs/FINAL_PROJECT_REPORT.md) | `DOC-014` | Concise summary report covering Objectives 1–7, Deliverables 1–7, team roles, and lessons learned. |
 
 ---
 
@@ -89,7 +94,8 @@ The repository follows a structured Git workflow:
 - **`docs/<name>`:** Branches dedicated to SCM documentation deliverables.
 
 ### Baseline Tags
-- **`ci-baseline-v1.0`:** Initial Configuration Identification Baseline (BL-001).
+- **`ci-baseline-v1.0`, `BL1`, `BL2`:** Baseline tags (`BL1` initial setup & docs; `BL2` working prototype + CR fixes).
+- **`v1.0`, `v1.1`:** Release tags for initial prototype and CR-enhanced prototype.
 
 ---
 

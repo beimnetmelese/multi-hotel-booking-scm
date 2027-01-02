@@ -1,89 +1,103 @@
 # Configuration Audit Report (PCA & FCA)
 
 **Project Title:** Design and Development of a Multi-Hotel Booking and Management Platform  
-**Course:** Software Configuration Management (SCM) – AASTU, Department of Software Engineering  
+**University / Department:** Addis Ababa Science and Technology University (AASTU), Department of Software Engineering  
+**Course:** Software Configuration Management (SCM)  
 **Group:** Group 7 (Basliel Mesfin, Beamlak Dereje, Betelhem Wondale, Beimnet Melese)  
 **Configuration Item ID:** `DOC-013`  
-**Version:** 1.0.0  
-**Audit Date:** December 26, 2026  
-**Audit Lead:** Betelhem Wondale (`ETS0261/15`) & Configuration Manager (`ETS0219/15`)  
+**Version:** 1.1.0  
+**Audit Date:** January 2, 2027  
+**Audit Team:** Betelhem Wondale (`ETS0261/15`, QA / Audit Lead) & Beimnet Melese Kebede (`ETS0219/15`, Configuration Manager)  
 **Governing Standard:** IEEE Std 828-2012 / `docs/SCMP.md` (Section 10)  
 
 ---
 
-## 1. Audit Executive Summary
+## 1. Executive Summary
 
-This Configuration Audit Report presents the findings of both the **Physical Configuration Audit (PCA)** and the **Functional Configuration Audit (FCA)** conducted for **Deliverable 7** on the **Multi-Hotel Booking and Management Platform** prototype prior to final Baseline 2 (`BL2`) and Release `v1.1` sign-off.
+This Configuration Audit Report documents the formal **Physical Configuration Audit (PCA)** and **Functional Configuration Audit (FCA)** conducted for **Deliverable 7** on the **Multi-Hotel Booking and Management Platform** academic prototype. The audit verifies that the integrated `main` branch satisfies all configuration identification, version control, change management, baseline, release, and functional prototype requirements defined in `docs/SCMP.md` and `docs/REQUIREMENTS.md`.
 
-### Overall Audit Verdict
-- **Physical Configuration Audit (PCA):** **PASS** (all expected folders, CIs, naming conventions, and version numbers align with `docs/CI_INVENTORY.csv`).
-- **Functional Configuration Audit (FCA):** **PASS** (core prototype requirements `FR-01`–`FR-08` and all three approved Change Requests `CR-001`–`CR-003` are implemented and verified in the Vite/React build).
+### Audit Outcome Summary
+
+| Audit Dimension | Scope Evaluated | Result | Key Evidence |
+|:---|:---|:---:|:---|
+| **Physical Configuration Audit (PCA)** | Repository layout, CI inventory completeness, naming rules, version consistency, tag integrity | **PASS** | All 38 CIs registered in `docs/CI_INVENTORY.csv`; `/docs`, `/src`, `/tests`, `/releases` verified on `main`. |
+| **Functional Configuration Audit (FCA)** | Core requirements (`FR-01`–`FR-08`), approved CRs (`CR-001`–`CR-003`), Vite/React build, test cases | **PASS** | `npm run build` (`vite build`) passed cleanly (37 modules, 653 ms); all 9 test cases (`TC-01`–`TC-09`) mapped. |
 
 ---
 
-## 2. Audit Scope and Reference Baselines
+## 2. Audit Reference Baselines and Governing Artifacts
 
-The audit evaluated the repository against:
+The audit evaluated the actual `main` repository state against the following controlled governance artifacts:
+
 1. **Software Configuration Management Plan:** `docs/SCMP.md` (`DOC-003`, v1.1.0)
-2. **Master CI Register:** `docs/CI_INVENTORY.csv` (`REL-002`, v1.2.0)
-3. **Naming & Versioning Standards:** `docs/CI_NAMING_CONVENTIONS.md` (`DOC-005`, v1.0.0)
-4. **Software Requirements Specification:** `docs/REQUIREMENTS.md` (`REQ-001`, v1.0.0)
-5. **Approved Change Requests:** `CR-001`, `CR-002`, `CR-003` and `docs/CHANGE_LOG.md` (`DOC-012`)
+2. **Configuration Identification Document:** `docs/CONFIGURATION_IDENTIFICATION.md` (`DOC-004`, v1.2.0)
+3. **Master Configuration Item Register:** `docs/CI_INVENTORY.csv` (`REL-002`, v1.3.0)
+4. **Naming & Versioning Standards:** `docs/CI_NAMING_CONVENTIONS.md` (`DOC-005`, v1.0.0)
+5. **Software Requirements Specification:** `docs/REQUIREMENTS.md` (`REQ-001`, v1.0.0)
+6. **Change Control Records:** `docs/CHANGE_REQUEST_FORM.md` (`DOC-008`), `CR-001.md`–`CR-003.md`, `docs/CHANGE_LOG.md` (`DOC-012`)
+7. **Baseline & Release Records:** `BASELINE_BL1_RECORD.md` (`REL-004`), `BASELINE_BL2_RECORD.md` (`REL-005`), `RELEASE_NOTES_v1.0.md` (`REL-006`), `RELEASE_NOTES_v1.1.md` (`REL-007`)
 
 ---
 
 ## 3. Physical Configuration Audit (PCA)
 
-The Physical Configuration Audit verifies that the physical contents of the repository match the controlled configuration records, follow agreed naming rules, and carry consistent version identifiers.
+The Physical Configuration Audit inspects the physical repository contents on `main` to confirm that every expected deliverable exists in its designated location, follows agreed naming rules, carries consistent version numbers, and matches the CI Register.
 
-### 3.1 Repository Structure Verification
-| Required Directory | Present on `main` | Key Verified Artifacts | Result |
-|:---|:---|:---|:---|
-| `/docs` | Yes | `SCMP.md`, `CI_INVENTORY.csv`, `REQUIREMENTS.md`, `CHANGE_REQUEST_FORM.md`, `CHANGE_LOG.md`, `CONFIGURATION_AUDIT_REPORT.md`, `design/`, `change-requests/`, `baselines/` | Pass |
-| `/src` | Yes | `main.jsx`, `App.jsx`, `pages/Login.jsx`, `pages/Dashboard.jsx`, `components/BookingModal.jsx`, `data/hotels.json`, `styles/`, `utils/storage.js` | Pass |
-| `/tests` | Yes | `TEST_CASES.md`, `TEST_REPORT.md` | Pass |
-| `/releases` | Yes | `README.md`, `RELEASE_NOTES_v1.0.md`, `RELEASE_NOTES_v1.1.md` | Pass |
+### 3.1 Directory Structure Verification (Deliverable 3 Compliance)
+| Required Folder | Purpose | Key Tracked Files Verified on `main` | PCA Status |
+|:---|:---|:---|:---:|
+| `/docs` | SCM plans, CI specs, requirements, design, CRs, baselines, audit, final report | `SCMP.md`, `CI_INVENTORY.csv`, `CONFIGURATION_IDENTIFICATION.md`, `CI_NAMING_CONVENTIONS.md`, `REQUIREMENTS.md`, `CHANGE_REQUEST_FORM.md`, `CHANGE_LOG.md`, `CONFIGURATION_AUDIT_REPORT.md`, `FINAL_PROJECT_REPORT.md`, `USER_GUIDE.md`, `SCM_SELECTED_TOOL.md`, `design/`, `change-requests/`, `baselines/` | **Pass** |
+| `/src` | React.js academic prototype source modules & data | `main.jsx`, `App.jsx`, `pages/Login.jsx`, `pages/Dashboard.jsx`, `components/BookingModal.jsx`, `data/hotels.json`, `styles/index.css`, `styles/App.css`, `utils/storage.js` | **Pass** |
+| `/tests` | Functional test specification and verification log | `TEST_CASES.md`, `TEST_REPORT.md` | **Pass** |
+| `/releases` | Release directory guide and release notes | `README.md`, `RELEASE_NOTES_v1.0.md`, `RELEASE_NOTES_v1.1.md` | **Pass** |
+| Root (`/`) | Repository entry, package manifest, bundler config | `README.md`, `index.html`, `package.json`, `vite.config.js`, `.gitignore` | **Pass** |
 
-### 3.2 Naming Convention Compliance (`CI_NAMING_CONVENTIONS.md`)
-- **CI Identifiers:** Verified 37 entries in `docs/CI_INVENTORY.csv` with 37 unique IDs following `CATEGORY-NUMBER` (`REQ-001`, `DES-001`–`002`, `SRC-001`–`005`, `DB-001`, `DAT-001`–`002`, `TST-001`–`002`, `CFG-001`–`004`, `DOC-001`–`013`, `REL-001`–`007`).
-- **Retired CI Integrity:** Confirmed `DOC-006` (`docs/SCM Selected Tool.pdf`) is marked `Obsolete` and was not reused when `DOC-007` (`docs/SCM_SELECTED_TOOL.md`) superseded it.
-- **React & Document Filenames:** All React components use `PascalCase.jsx` (`Login.jsx`, `Dashboard.jsx`, `BookingModal.jsx`, `App.jsx`); utilities use `camelCase.js` (`storage.js`); governance docs use `UPPERCASE_SNAKE_CASE.md`.
+### 3.2 Naming Conventions Audit (`CI_NAMING_CONVENTIONS.md`)
+- **CI Identifier Uniqueness:** Every entry in `docs/CI_INVENTORY.csv` uses the `CATEGORY-NUMBER` format (`REQ-001`, `DES-001`–`002`, `SRC-001`–`005`, `DB-001`, `DAT-001`–`002`, `TST-001`–`002`, `CFG-001`–`004`, `DOC-001`–`014`, `REL-001`–`007`) with **zero duplicate identifiers**.
+- **Obsolete CI Handling:** `DOC-006` (`docs/SCM Selected Tool.pdf`) was formally retired and marked `Obsolete` when superseded by `DOC-007` (`docs/SCM_SELECTED_TOOL.md`), preserving identifier immutability without reuse.
+- **Source File Naming:** React component and page files consistently follow `PascalCase.jsx` (`App.jsx`, `Login.jsx`, `Dashboard.jsx`, `BookingModal.jsx`), while utilities and data files follow lowercase/camelCase (`storage.js`, `hotels.json`, `main.jsx`).
+- **Documentation Naming:** Formal governance documents consistently use `UPPERCASE_SNAKE_CASE.md`.
 
-### 3.3 Version Number Consistency
-- `package.json` (`CFG-001`) is aligned to `1.1.0` matching Release `v1.1` (`REL-007`).
-- Baseline records (`BL1`, `BL2`) and release notes (`v1.0`, `v1.1`) match their corresponding Git tag naming rules.
-- `DB-001` remains explicitly documented as `Not Applicable` (client-side `localStorage` prototype scope).
+### 3.3 Version Number & Git History Consistency
+- `package.json` (`CFG-001`) specifies version `1.1.0`, matching Release `v1.1` (`REL-007`) and `RELEASE_NOTES_v1.1.md`.
+- Git history on `main` preserves **5 merged Pull Requests** (`#1` through `#5`), over 30 commits across branches, and annotated tags `ci-baseline-v1.0`, `BL1`, `v1.0`, `v1.1`, and `BL2`.
+- Category `DB-001` (Relational Database Schemas and Migration Scripts) remains explicitly documented as `Not Applicable` because the prototype uses client-side `localStorage` and static JSON (`hotels.json`) with no database server.
+
+### 3.4 PCA Remediation Observed During Integration
+During post-merge verification of Pull Request `#3` (`feature/assigned-tasks`), the audit identified that four files (`src/components/BookingModal.jsx`, `src/utils/storage.js`, `tests/TEST_CASES.md`, `tests/TEST_REPORT.md`) had not been included in the PR branch update, causing `Dashboard.jsx` to reference an unexported `deleteBooking` function. Those four files were restored and committed (`8835470`, `040a96d`) prior to tagging `v1.0`, `v1.1`, and `BL2`, resolving the physical integration discrepancy completely.
 
 ---
 
 ## 4. Functional Configuration Audit (FCA)
 
-The Functional Configuration Audit verifies that implemented functionality satisfies approved requirements (`REQ-001`) and all three Change Requests (`CR-001`–`CR-003`).
+The Functional Configuration Audit verifies that the implemented React prototype satisfies all baseline functional requirements (`FR-01`–`FR-08`) and all three approved Change Requests (`CR-001`–`CR-003`).
 
-### 4.1 Requirements & Feature Traceability Matrix
-| Req / CR ID | Feature / Change | Implementing CI(s) | Verification Reference | Audit Status |
-|:---|:---|:---|:---|:---|
-| `FR-01`, `FR-02`, `FR-08` | Demo login, validation, session storage, logout | `SRC-002`, `SRC-001`, `DAT-002` | `TC-01`, `TC-02`, `TC-06` | Pass |
-| `FR-03` | Hotel catalog display from JSON | `SRC-003`, `DAT-001` | `TC-03` | Pass |
-| `FR-05`, `FR-06`, `FR-07` | Room booking modal & `localStorage` persistence | `SRC-004`, `DAT-002` | `TC-04`, `TC-05` | Pass |
-| `CR-001` (`FR-04`) | Real-time hotel search & city filter dropdown | `SRC-003`, `SRC-005` | `TC-07` | Pass |
-| `CR-002` | Check-in/out date validation & live total price | `SRC-004` | `TC-08` | Pass |
-| `CR-003` | Cancel saved booking & update `localStorage` | `DAT-002`, `SRC-003` | `TC-09` | Pass |
+### 4.1 Requirements & Change Request Traceability Matrix
+| Req / CR ID | Functional Capability | Implementing CI(s) | Test Case(s) | Verification Status |
+|:---|:---|:---|:---|:---:|
+| `FR-01`, `FR-02` | Demonstration login form, empty-field validation, quick demo fill, and `localStorage` session persistence | `SRC-002` (`Login.jsx`), `SRC-001` (`App.jsx`), `DAT-002` (`storage.js`) | `TC-01`, `TC-02` | **Verified** |
+| `FR-03` | Hotel catalog rendering from static JSON with rating, city, amenities, and room rates | `SRC-003` (`Dashboard.jsx`), `DAT-001` (`hotels.json`) | `TC-03` | **Verified** |
+| `FR-04` / `CR-001` | Real-time hotel search input and city dropdown filter on Dashboard | `SRC-003` (`Dashboard.jsx`), `SRC-005` (`App.css`) | `TC-07` | **Verified** |
+| `FR-05`, `FR-06` | Room booking modal capturing guest name, room type, dates, and persisting booking to `localStorage` | `SRC-004` (`BookingModal.jsx`), `DAT-002` (`storage.js`) | `TC-04`, `TC-05` | **Verified** |
+| `CR-002` | Check-out > check-in date validation and live `nights × pricePerNight` total calculation | `SRC-004` (`BookingModal.jsx`) | `TC-08` | **Verified** |
+| `FR-07`, `CR-003` | Saved bookings history display on Dashboard with `deleteBooking()` cancellation | `DAT-002` (`storage.js`), `SRC-003` (`Dashboard.jsx`) | `TC-05`, `TC-09` | **Verified** |
+| `FR-08` | Logout action clearing `mhbm_demo_user` session and returning to Login page | `SRC-001` (`App.jsx`), `SRC-003` (`Dashboard.jsx`) | `TC-06` | **Verified** |
 
-### 4.2 Build & Integration Check
-- Combined Vite + React production bundle (`npm run build`) succeeded cleanly with zero module resolution or JSX compilation errors.
+### 4.2 Production Build & Module Integration Evidence
+- **Build Command Executed:** `npm install` followed by `npm run build` (`vite build`) on the integrated `main` source tree.
+- **Observed Result:** Exit code `0`; `37 modules transformed`; output bundles produced cleanly (`dist/index.html` 0.46 kB, `dist/assets/index-*.css` 5.92 kB, `dist/assets/index-*.js` 152.28 kB) in `653 ms` with zero unresolved imports or syntax errors.
 
 ---
 
 ## 5. Findings, Action Items, and Audit Sign-Off
 
-### 5.1 Minor Observations
-1. `package-lock.json` (`CFG-002`) remains `Planned` until `npm install` is executed locally on developer workstations; `.gitignore` cleanly excludes `node_modules/` and `dist/`.
-2. Final Git tags (`BL2`, `v1.0`, `v1.1`) and GitHub Releases (`v1.0`, `v1.1`) are published after all four Group 7 team member PRs are merged into `main`.
+### 5.1 Open Administrative Action Items
+1. **GitHub Releases Publication (Deliverable 6):** Git tags `v1.0` and `v1.1` and their release note files are pushed to GitHub; publishing the two entries in the GitHub Releases Web UI completes Deliverable 6.
+2. **Developer Lockfile (`CFG-002`):** `package-lock.json` remains `Planned` in `CI_INVENTORY.csv` until generated by local `npm install`; `.gitignore` properly excludes `node_modules/` and `dist/`.
+3. **Interactive Browser Walkthrough:** Automated Vite bundling and code-level verification passed; a final manual click-through (`npm run dev`) is recommended before live instructor demonstration.
 
-### 5.2 Audit Conclusion
-The Multi-Hotel Booking and Management Platform satisfies all SCM process controls from **Deliverable 1 through Deliverable 7**.
+### 5.2 Audit Sign-Off
+Based on the physical and functional evidence inspected on `main`, the **Multi-Hotel Booking and Management Platform** passes both PCA and FCA checks for **Deliverable 7**.
 
-- **Audited By:** Betelhem Wondale (`ETS0261/15`) — QA / Audit Lead  
-- **Approved By:** Beimnet Melese Kebede (`ETS0219/15`) — Configuration Manager  
-- **Date:** December 26, 2026
+- **QA / Audit Lead:** Betelhem Wondale (`ETS0261/15`) — January 2, 2027  
+- **Configuration Manager:** Beimnet Melese Kebede (`ETS0219/15`) — January 2, 2027
