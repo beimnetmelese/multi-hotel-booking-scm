@@ -3,48 +3,73 @@
     "id": "HTL-001",
     "name": "Skylight Grand Hotel",
     "city": "Addis Ababa",
-    "rating": 4.8,
+    "location": "Bole International District, Addis Ababa",
+    "tagline": "Contemporary flagship sanctuary in the heart of Addis Ababa",
+    "description": "Minutes from Bole International Airport, Skylight Grand blends warm Ethiopian hospitality with refined executive lounges, rooftop dining, and panoramic skyline suites.",
+    "rating": 4.9,
+    "reviewCount": 428,
     "available": true,
-    "amenities": ["Wi-Fi", "Breakfast", "Airport Shuttle", "Gym"],
+    "featured": true,
+    "image": "/images/skylight-grand.jpg",
+    "amenities": ["High-Speed Wi-Fi", "Breakfast Included", "Airport Shuttle", "Fitness & Spa"],
     "rooms": [
-      { "type": "Standard", "pricePerNight": 120, "availableCount": 6 },
-      { "type": "Deluxe", "pricePerNight": 180, "availableCount": 3 }
+      { "type": "Standard", "pricePerNight": 120, "availableCount": 6, "capacity": "2 Guests • Queen Bed" },
+      { "type": "Deluxe", "pricePerNight": 180, "availableCount": 3, "capacity": "2 Guests • King City View" },
+      { "type": "Executive Suite", "pricePerNight": 275, "availableCount": 2, "capacity": "4 Guests • Lounge Access" }
     ]
   },
   {
     "id": "HTL-002",
     "name": "Kuriftu Resort & Spa",
     "city": "Bishoftu",
-    "rating": 4.7,
+    "location": "Lake Kuriftu Rim, Bishoftu",
+    "tagline": "Cliffside lakefront villas and tranquil thermal spa retreats",
+    "description": "Carved along the volcanic rim of Lake Kuriftu, this serene sanctuary features stone-and-timber villas, an infinity pool overlooking the crater lake, and holistic spa rituals.",
+    "rating": 4.8,
+    "reviewCount": 362,
     "available": true,
-    "amenities": ["Lake View", "Spa", "Pool", "Wi-Fi"],
+    "featured": true,
+    "image": "/images/kuriftu-resort.jpg",
+    "amenities": ["Crater Lake View", "Infinity Pool", "Luxury Spa", "Wi-Fi"],
     "rooms": [
-      { "type": "Lake View", "pricePerNight": 150, "availableCount": 4 },
-      { "type": "Presidential Suite", "pricePerNight": 260, "availableCount": 1 }
+      { "type": "Lake View", "pricePerNight": 150, "availableCount": 4, "capacity": "2 Guests • Private Terrace" },
+      { "type": "Presidential Suite", "pricePerNight": 260, "availableCount": 1, "capacity": "4 Guests • Panoramic Deck" }
     ]
   },
   {
     "id": "HTL-003",
     "name": "Haile Resort Hawassa",
     "city": "Hawassa",
-    "rating": 4.6,
+    "location": "Lake Hawassa Shoreline, Hawassa",
+    "tagline": "Sun-drenched lakeside courtyard suites and resort leisure",
+    "description": "Set amid lush acacia gardens on the eastern shore of Lake Hawassa, offering expansive pool courtyards, lakeside dining, and effortless Rift Valley relaxation.",
+    "rating": 4.7,
+    "reviewCount": 289,
     "available": true,
-    "amenities": ["Pool", "Gym", "Wi-Fi", "Restaurant"],
+    "featured": false,
+    "image": "/images/haile-hawassa.jpg",
+    "amenities": ["Courtyard Pool", "Lakeside Dining", "Fitness Center", "Wi-Fi"],
     "rooms": [
-      { "type": "Standard", "pricePerNight": 110, "availableCount": 8 },
-      { "type": "Executive", "pricePerNight": 170, "availableCount": 2 }
+      { "type": "Standard", "pricePerNight": 110, "availableCount": 8, "capacity": "2 Guests • Garden View" },
+      { "type": "Executive", "pricePerNight": 170, "availableCount": 2, "capacity": "3 Guests • Lake Balcony" }
     ]
   },
   {
     "id": "HTL-004",
     "name": "Blue Nile Lodge",
     "city": "Bahir Dar",
-    "rating": 4.5,
+    "location": "Lake Tana Peninsula, Bahir Dar",
+    "tagline": "Botanical stone terraces overlooking the serene waters of Lake Tana",
+    "description": "An intimate eco-luxury retreat framed by indigenous gardens and tranquil lake vistas, ideally positioned for sunrise boat excursions and Blue Nile Falls visits.",
+    "rating": 4.6,
+    "reviewCount": 194,
     "available": true,
-    "amenities": ["Lake Tana View", "Breakfast", "Wi-Fi", "Garden"],
+    "featured": false,
+    "image": "/images/blue-nile-lodge.jpg",
+    "amenities": ["Lake Tana View", "Breakfast Included", "Botanical Garden", "Wi-Fi"],
     "rooms": [
-      { "type": "Standard", "pricePerNight": 95, "availableCount": 5 },
-      { "type": "Suite", "pricePerNight": 160, "availableCount": 2 }
+      { "type": "Standard", "pricePerNight": 95, "availableCount": 5, "capacity": "2 Guests • Garden Terrace" },
+      { "type": "Suite", "pricePerNight": 160, "availableCount": 2, "capacity": "3 Guests • Waterfront Veranda" }
     ]
   }
 ]

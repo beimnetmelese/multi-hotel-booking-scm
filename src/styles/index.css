@@ -1,84 +1,241 @@
-/* Global reset and design tokens (CI: SRC-005) */
+/* Design Tokens, Color Scheme, & Base Typography (CI: SRC-005) */
 :root {
-  --color-bg: #f1f5f9;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
-  --color-danger: #dc2626;
-  --color-danger-bg: #fef2f2;
-  --color-success: #15803d;
-  --color-success-bg: #f0fdf4;
-  --color-text: #0f172a;
-  --color-muted: #475569;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.1);
+  /* Light & Dark scheme tokens via light-dark() + fallback */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --bg-canvas-light: #f7f4ef;
+  --bg-canvas-dark: #0b0f17;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #131926;
+  --bg-elevated-light: #efeae1;
+  --bg-elevated-dark: #1c2436;
+
+  --text-primary-light: #131820;
+  --text-primary-dark: #f8fafc;
+  --text-muted-light: #4b5563;
+  --text-muted-dark: #94a3b8;
+
+  --border-light: #d6cfc3;
+  --border-dark: #2a354b;
+
+  --brand-light: #0f5132;
+  --brand-hover-light: #0a3d25;
+  --brand-on-light: #ffffff;
+
+  --brand-dark: #34d399;
+  --brand-hover-dark: #6ee7b7;
+  --brand-on-dark: #03281c;
+
+  --accent-light: #b45309;
+  --accent-dark: #fbbf24;
+
+  --danger-light: #b91c1c;
+  --danger-bg-light: #fef2f2;
+  --danger-dark: #fca5a5;
+  --danger-bg-dark: #3b1216;
+
+  --success-light: #15803d;
+  --success-bg-light: #f0fdf4;
+  --success-dark: #86efac;
+  --success-bg-dark: #0c2e1c;
+
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --text-primary: var(--text-primary-light);
+  --text-muted: var(--text-muted-light);
+  --border-subtle: var(--border-light);
+  --brand-primary: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-on: var(--brand-on-light);
+  --accent-gold: var(--accent-light);
+  --danger-fg: var(--danger-light);
+  --danger-bg: var(--danger-bg-light);
+  --success-fg: var(--success-light);
+  --success-bg: var(--success-bg-light);
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.18);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* MANDATORY: Support light and dark schemes and reflect <meta name="color-scheme"> */
+  color-scheme: light dark;
+  accent-color: var(--brand-primary);
+  scrollbar-color: var(--text-muted) var(--bg-elevated);
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
 }
 
-* {
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-subtle: var(--border-dark);
+    --brand-primary: var(--brand-dark);
+    --brand-hover: var(--brand-hover-dark);
+    --brand-on: var(--brand-on-dark);
+    --accent-gold: var(--accent-dark);
+    --danger-fg: var(--danger-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --success-fg: var(--success-dark);
+    --success-bg: var(--success-bg-dark);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-subtle: light-dark(var(--border-light), var(--border-dark));
+    --brand-primary: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+    --brand-on: light-dark(var(--brand-on-light), var(--brand-on-dark));
+    --accent-gold: light-dark(var(--accent-light), var(--accent-dark));
+    --danger-fg: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --success-fg: light-dark(var(--success-light), var(--success-dark));
+    --success-bg: light-dark(var(--success-bg-light), var(--success-bg-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  line-height: 1.5;
-  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.55;
+  min-block-size: 100dvb;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
 }
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
+  color: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Shared Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1rem;
-  border-radius: var(--radius-md);
+  gap: 0.45rem;
+  min-block-size: 42px;
+  padding-inline: 1.15rem;
+  padding-block: 0.55rem;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
-  color: #ffffff;
+  background-color: var(--brand-primary);
+  color: var(--brand-on);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-hover);
+  background-color: var(--brand-hover);
 }
 
 .btn-secondary {
-  background-color: #ffffff;
-  color: var(--color-text);
-  border-color: var(--color-border);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
 }
 
 .btn-secondary:hover {
-  background-color: #f8fafc;
+  background-color: var(--bg-elevated);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: transparent;
+}
+
+.btn-ghost:hover {
+  background-color: var(--bg-elevated);
 }
 
 .btn-danger {
-  background-color: var(--color-danger-bg);
-  color: var(--color-danger);
-  border-color: #fecaca;
+  background-color: var(--danger-bg);
+  color: var(--danger-fg);
+  border-color: color-mix(in oklab, var(--danger-fg) 30%, transparent);
 }
 
 .btn-danger:hover {
-  background-color: #fee2e2;
+  background-color: color-mix(in oklab, var(--danger-bg) 75%, var(--danger-fg) 15%);
 }
 
 .btn-full {
-  width: 100%;
+  inline-size: 100%;
+}
+
+@media (forced-colors: active) {
+  .btn {
+    border: 1px solid ButtonBorder;
+  }
+  .btn-primary {
+    background-color: Highlight;
+    color: HighlightText;
+  }
 }
