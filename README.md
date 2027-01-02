@@ -38,7 +38,7 @@ This repository is governed by formal Software Configuration Management processe
 |:---|:---:|:---|
 | [**Software Configuration Management Plan (SCMP)**](docs/SCMP.md) | `DOC-003` | Primary SCM governing standard defining CM organization, procedures, baseline schedules, change control, surveillance, and audits. |
 | [**Configuration Identification Document**](docs/CONFIGURATION_IDENTIFICATION.md) | `DOC-004` | Complete CI identification specification detailing criteria, taxonomy, storage layout, change tracking, versioning rules, and the master inventory table. |
-| [**Configuration Item Inventory (CSV)**](docs/CI_INVENTORY.csv) | `REL-002` | Machine-readable master inventory register tracking all 38 identified configuration items, locations, versions, statuses, and baseline associations. |
+| [**Configuration Item Inventory (CSV)**](docs/CI_INVENTORY.csv) | `REL-002` | Machine-readable master inventory register tracking all 43 identified configuration items, locations, versions, statuses, and baseline associations. |
 | [**CI Naming & Versioning Conventions**](docs/CI_NAMING_CONVENTIONS.md) | `DOC-005` | Formal standards for CI identifiers (`CATEGORY-NUMBER`), file/folder naming, SemVer 2.0.0, Git branch conventions, and Conventional Commits. |
 | [**Initial Configuration Baseline Record**](docs/INITIAL_CONFIGURATION_BASELINE.md) | `REL-001` | Formal record establishing **Baseline BL-001** (Initial Configuration Identification Baseline), including Git commit reference and baseline freeze sign-off. |
 | [**Software Requirements Specification (SRS)**](docs/REQUIREMENTS.md) | `REQ-001` | Functional and non-functional requirements for the prototype login, hotel catalog dashboard, room booking, and `localStorage` persistence. |
@@ -57,30 +57,41 @@ This repository is governed by formal Software Configuration Management processe
 multi-hotel-booking-scm/
 ├── README.md                           # Project overview, team members, and repository guide
 ├── .gitignore                          # Git ignore rules
-├── index.html                          # Application HTML entry shell
+├── index.html                          # HTML entry shell & color-scheme meta
 ├── package.json                        # Node.js manifest and build scripts
-├── docs/                               # SCM Governance, Requirements, & Design
+├── package-lock.json                   # Deterministic dependency lockfile
+├── vite.config.js                      # Vite React bundler configuration
+├── public/images/                      # Bespoke hospitality & hotel cover photography
+├── docs/                               # SCM Governance, Requirements, Design, & Audits
 │   ├── SCMP.md                         # Software Configuration Management Plan
 │   ├── CONFIGURATION_IDENTIFICATION.md # Configuration Identification Document
 │   ├── CI_INVENTORY.csv                # Master Configuration Item Inventory Register
 │   ├── CI_NAMING_CONVENTIONS.md        # Naming & Versioning Standards
 │   ├── INITIAL_CONFIGURATION_BASELINE.md # Baseline BL-001 Record
 │   ├── REQUIREMENTS.md                 # Software Requirements Specification
-│   └── design/
-│       └── UI_NAVIGATION_FLOW.md       # UI mockups and navigation flow
-├── src/                                # React application source skeleton
+│   ├── USER_GUIDE.md                   # Multi-Role Prototype User Guide
+│   ├── CHANGE_REQUEST_FORM.md          # Change Request Form Template
+│   ├── CHANGE_LOG.md                   # Master Change Log
+│   ├── CONFIGURATION_AUDIT_REPORT.md   # PCA & FCA Configuration Audit Report
+│   ├── FINAL_PROJECT_REPORT.md         # Final Project Report (Objective 7)
+│   ├── baselines/                      # Baseline 1 (BL1) & Baseline 2 (BL2) Records
+│   ├── change-requests/                # CR-001, CR-002, CR-003
+│   └── design/                         # UI Navigation Flow & Architecture Overview
+├── src/                                # Multi-Role React Application Source
 │   ├── main.jsx                        # Application bootstrap entry point
-│   ├── App.jsx                         # Root application shell
-│   ├── components/                     # Reusable React UI components (BookingModal.jsx)
-│   ├── pages/                          # View pages (Login.jsx, Dashboard.jsx)
+│   ├── App.jsx                         # Multi-role session router
+│   ├── components/                     # BookingModal, AnalyticsCharts, ThemeToggle
+│   ├── pages/                          # Login, Dashboard, HotelDetail, HotelAdminDashboard, SuperAdminDashboard
 │   ├── data/                           # Static sample dataset (hotels.json)
-│   ├── styles/                         # CSS stylesheets (index.css, App.css)
-│   └── utils/                          # Helper utilities (storage.js)
-├── tests/                              # Test cases and execution report templates
+│   ├── styles/                         # Light/Dark CSS tokens & responsive layout
+│   └── utils/                          # localStorage store & seed data (storage.js)
+├── tests/                              # Test cases (TC-01..TC-12) and verification report
 │   ├── TEST_CASES.md                   # Functional test cases specification
-│   └── TEST_REPORT.md                  # Test execution log template
-└── releases/                           # Release packages and release notes (v1.0, v1.1)
-    └── README.md                       # Releases directory guide
+│   └── TEST_REPORT.md                  # Build & verification report
+└── releases/                           # Release notes & release directory
+    ├── README.md                       # Releases directory guide
+    ├── RELEASE_NOTES_v1.0.md           # Release v1.0 notes
+    └── RELEASE_NOTES_v1.1.md           # Release v1.1 notes
 ```
 
 ---

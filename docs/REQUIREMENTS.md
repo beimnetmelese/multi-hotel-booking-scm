@@ -4,8 +4,8 @@
 **Course:** Software Configuration Management (SCM) – AASTU, Department of Software Engineering  
 **Group:** Group 7  
 **Configuration Item ID:** `REQ-001`  
-**Version:** 1.0.0  
-**Date:** December 5, 2026  
+**Version:** 1.1.0  
+**Date:** January 2, 2027  
 **Owner:** Project Manager / Business Analyst  
 
 ---
@@ -13,16 +13,13 @@
 ## 1. Introduction
 
 ### 1.1 Purpose
-This document specifies the functional and non-functional requirements for the **Multi-Hotel Booking and Management Platform** academic prototype. It establishes the requirements baseline reference used to trace design mockups (`DES-001`), frontend source code (`SRC-001`–`SRC-005`), data artifacts (`DAT-001`–`DAT-002`), and test cases (`TST-001`).
+This document specifies the functional and non-functional requirements for the **StayEthiopia Multi-Hotel Booking and Management Platform** academic prototype. It serves as the requirements baseline reference tracing UI/architecture designs (`DES-001`, `DES-002`), frontend source modules (`SRC-001`–`SRC-010`), client-side data artifacts (`DAT-001`, `DAT-002`), and test cases (`TST-001`).
 
 ### 1.2 Scope
-The prototype is a lightweight, browser-based React.js single-page application (SPA) designed to demonstrate Software Configuration Management (SCM) workflows rather than production-scale backend engineering. The scope covers:
-- A demonstration login/authentication screen.
-- A main hotel catalog dashboard displaying available hotels and rooms.
-- One core functional action: selecting a room and submitting a booking.
-- Simple client-side data handling using a static JSON file (`src/data/hotels.json`) and browser `localStorage`.
-
-Out of scope: production authentication servers, relational database servers, payment gateways, and external hotel booking APIs.
+The prototype is a multi-role **React.js + Vite** web application backed by static JSON (`src/data/hotels.json`) and browser `localStorage` persistence (`src/utils/storage.js`). It demonstrates three complete user portals without requiring a production backend server or relational database:
+- **Guest Explorer Portal:** Browse hotels, filter/sort listings, open dedicated Hotel Detail pages, reserve rooms, and manage saved bookings.
+- **Hotel Admin Portal:** View property-specific revenue/occupancy charts, manage hotel bookings, and edit hotel profile & room pricing.
+- **Super Admin Control Center:** Monitor platform-wide revenue/user analytics, inspect "who booked where" with hotel filtering, and register new hotel properties.
 
 ---
 
@@ -30,14 +27,16 @@ Out of scope: production authentication servers, relational database servers, pa
 
 | Req ID | Feature Area | Requirement Description | Priority | Target CI(s) |
 |:---|:---|:---|:---:|:---|
-| **FR-01** | Authentication Demo | The system shall provide a demonstration login page accepting a username/email and password with basic non-empty field validation. | High | `SRC-002` |
-| **FR-02** | Session State | Upon successful demonstration login, the system shall store a demo session indicator in client state/`localStorage` and navigate the user to the Hotel Dashboard. | High | `SRC-002`, `DAT-002` |
-| **FR-03** | Hotel List Display | The Hotel Dashboard shall load hotel records from `src/data/hotels.json` and render each hotel's name, city, rating, room types, nightly rate, and availability status. | High | `SRC-003`, `DAT-001` |
-| **FR-04** | Hotel Search / Filter | The dashboard should allow the user to filter displayed hotels by city or search keyword (if implemented in prototype refinements). | Medium | `SRC-003` |
-| **FR-05** | Room Booking Action | Selecting "Book Room" on an available hotel shall open a Room Booking Modal displaying the selected hotel and allowing the user to select a room type, check-in/check-out dates, and guest name. | High | `SRC-004` |
-| **FR-06** | Booking Persistence | Submitting a valid booking form shall save the booking record in browser `localStorage` and display a confirmation message with the saved booking summary. | High | `SRC-004`, `DAT-002` |
-| **FR-07** | Booking History View | The dashboard shall display bookings saved in `localStorage` so users can verify persistence across page reloads. | Medium | `SRC-003`, `DAT-002` |
-| **FR-08** | Logout Action | The user shall be able to log out from the dashboard, clearing the active demo session and returning to the login page. | Medium | `SRC-002`, `SRC-003` |
+| **FR-01** | Authentication & Fastest Login | The login page shall provide 1-click instant role login buttons (Guest Explorer, Hotel Admin, Super Admin) as well as a standard email/password form with validation and Show/Hide password toggle. | High | `SRC-002` |
+| **FR-02** | Multi-Role Session State | Upon login, the system shall persist the active user session (`email`, `name`, `role`, `hotelId`) in browser `localStorage` and route to the corresponding role portal. | High | `SRC-001`, `SRC-002`, `DAT-002` |
+| **FR-03** | Hotel Catalog Display | The Guest Dashboard shall load hotels from `localStorage` (seeded from `src/data/hotels.json`) with property imagery, rating, amenities, and starting nightly rate. | High | `SRC-003`, `DAT-001`, `SRC-010` |
+| **FR-04** | Search, Filter & Sort (`CR-001`) | Guests shall be able to filter hotels by search keyword (name, city, amenity), city pills/dropdown, and sort by Featured, Price, or Rating. | High | `SRC-003` |
+| **FR-05** | Hotel Detail & Room Booking | Clicking anywhere on a hotel card shall open the dedicated Hotel Detail page displaying full description, amenities, interactive room tier cards, and a direct reservation form. | High | `SRC-006` |
+| **FR-06** | Validation & Live Pricing (`CR-002`) | Booking submission shall require a guest name and check-out date strictly after check-in date, computing live `nights × pricePerNight` total before saving to `localStorage`. | High | `SRC-004`, `SRC-006`, `DAT-002` |
+| **FR-07** | Booking History & Cancel (`CR-003`) | Guests shall view saved bookings in **My Bookings** across page reloads and cancel bookings via `deleteBooking()`. | High | `SRC-003`, `DAT-002` |
+| **FR-08** | Logout Action | Every portal shall provide a **Logout** button clearing the session from `localStorage` and returning to the Login page. | Medium | `SRC-001`, `SRC-002` |
+| **FR-09** | Hotel Admin Portal | Hotel Admins shall view their assigned hotel's revenue/occupancy KPIs and charts, manage bookings (Check In / Cancel / Restore), and edit hotel details & room pricing live. | High | `SRC-007`, `SRC-009`, `DAT-002` |
+| **FR-10** | Super Admin Control Center | Super Admins shall view platform-wide revenue/hotel/user analytics charts, inspect all registered hotels and "who booked where" filtered by hotel, and register new hotels. | High | `SRC-008`, `SRC-009`, `DAT-002` |
 
 ---
 
@@ -45,10 +44,10 @@ Out of scope: production authentication servers, relational database servers, pa
 
 | Req ID | Quality Attribute | Requirement Description |
 |:---|:---|:---|
-| **NFR-01** | Usability | The interface shall present clear labels, responsive layout for desktop/laptop viewports, and immediate validation feedback on empty inputs. |
-| **NFR-02** | Portability | The prototype shall run in any modern standards-compliant web browser (Chrome, Edge, Firefox) without requiring an external database server. |
-| **NFR-03** | Maintainability & Traceability | Source modules shall follow the folder structure and naming conventions in `docs/CI_NAMING_CONVENTIONS.md` and map directly to CI identifiers in `docs/CI_INVENTORY.csv`. |
-| **NFR-04** | Security Disclaimer | Demonstration login credentials and `localStorage` booking records must never contain real user passwords, payment card data, or sensitive PII. |
+| **NFR-01** | Usability & Accessibility | Semantic HTML, accessible `<dialog>` and `<table>` patterns, post-interaction validation (`:user-invalid`), and keyboard focus support. |
+| **NFR-02** | Adaptive Theming | Full light and dark mode support respecting `prefers-color-scheme` with a persistent Light/Dark theme toggle (`ThemeToggle.jsx`). |
+| **NFR-03** | Portability & Offline Assets | Local bundled imagery (`public/images/`) and browser `localStorage` allow complete offline/local demonstration without external API dependencies. |
+| **NFR-04** | Maintainability & Traceability | Source modules adhere to `docs/CI_NAMING_CONVENTIONS.md` and map directly to CI IDs in `docs/CI_INVENTORY.csv`. |
 
 ---
 
@@ -56,4 +55,5 @@ Out of scope: production authentication servers, relational database servers, pa
 
 | Version | Date | Author / Role | Summary of Changes |
 |:---|:---|:---|:---|
-| 1.0.0 | December 5, 2026 | Project Manager / Analyst | Initial requirements specification created for Deliverable 2 & 3 repository setup. |
+| 1.0.0 | December 5, 2026 | Project Manager / Analyst | Initial requirements specification for Deliverable 2 & 3. |
+| 1.1.0 | January 2, 2027 | Configuration Manager / Analyst | Added Hotel Detail page (`FR-05`), 1-click multi-role login (`FR-01`), Hotel Admin (`FR-09`), Super Admin (`FR-10`), and light/dark theming (`NFR-02`). |

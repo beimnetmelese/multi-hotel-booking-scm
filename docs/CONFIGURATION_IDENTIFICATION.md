@@ -171,11 +171,13 @@ All configuration items are stored in a centralized Git repository. The director
 ```text
 multi-hotel-booking-scm/ (Repository Root)
 ├── .gitignore                          [CFG-003: Git ignore filters]
-├── index.html                          [SRC-001: HTML entry shell]
+├── index.html                          [SRC-001: HTML entry shell & color-scheme meta]
 ├── package.json                        [CFG-001: Node manifest & dependencies]
-├── package-lock.json                   [CFG-002: Deterministic lockfile (Planned)]
-├── vite.config.js                      [CFG-004: Vite bundler configuration (Planned)]
+├── package-lock.json                   [CFG-002: Deterministic dependency lockfile]
+├── vite.config.js                      [CFG-004: Vite bundler configuration]
 ├── README.md                           [DOC-001: Project overview & setup]
+├── public/
+│   └── images/                         [SRC-010: Bespoke local hospitality photography]
 ├── docs/                               [Documentation & SCM Governance]
 │   ├── SCMP.md                         [DOC-003: Software Configuration Management Plan]
 │   ├── CONFIGURATION_IDENTIFICATION.md [DOC-004: Configuration Identification Document]
@@ -183,36 +185,55 @@ multi-hotel-booking-scm/ (Repository Root)
 │   ├── INITIAL_CONFIGURATION_BASELINE.md [REL-001: Initial Baseline BL-001 Record]
 │   ├── CI_INVENTORY.csv                [REL-002: Master CI Inventory Register]
 │   ├── REQUIREMENTS.md                 [REQ-001: Software Requirements Specification]
-│   ├── USER_GUIDE.md                   [DOC-002: Prototype User Guide (Planned)]
+│   ├── USER_GUIDE.md                   [DOC-002: Multi-Role User Guide]
+│   ├── SCM_SELECTED_TOOL.md            [DOC-007: SCM Selected Tool Report]
+│   ├── CHANGE_REQUEST_FORM.md          [DOC-008: Change Request Form Template]
+│   ├── CHANGE_LOG.md                   [DOC-012: Master Change Log]
+│   ├── CONFIGURATION_AUDIT_REPORT.md   [DOC-013: PCA & FCA Audit Report]
+│   ├── FINAL_PROJECT_REPORT.md         [DOC-014: Final Project Report]
+│   ├── baselines/
+│   │   ├── BASELINE_BL1_RECORD.md      [REL-004: Baseline 1 Record]
+│   │   └── BASELINE_BL2_RECORD.md      [REL-005: Baseline 2 Record]
+│   ├── change-requests/
+│   │   ├── CR-001.md                   [DOC-009: Hotel Search & City Filter]
+│   │   ├── CR-002.md                   [DOC-010: Booking Date & Price Validation]
+│   │   └── CR-003.md                   [DOC-011: Booking Cancel & Sync]
 │   └── design/                         [Design & Modeling Artifacts]
-│       ├── UI_NAVIGATION_FLOW.md       [DES-001: UI wireframes and navigation flow]
-│       └── ARCHITECTURE_OVERVIEW.md    [DES-002: Architecture specification (Planned)]
+│       ├── UI_NAVIGATION_FLOW.md       [DES-001: UI navigation flow]
+│       └── ARCHITECTURE_OVERVIEW.md    [DES-002: Architecture & state specification]
 ├── src/                                [React Application Source Root]
 │   ├── main.jsx                        [SRC-001: Application bootstrap entry point]
-│   ├── App.jsx                         [SRC-001: Root component & layout container]
+│   ├── App.jsx                         [SRC-001: Multi-role router shell]
 │   ├── components/                     [Reusable React Components]
-│   │   └── BookingModal.jsx            [SRC-004: Room booking interaction modal]
+│   │   ├── BookingModal.jsx            [SRC-004: Native modal dialog booking form]
+│   │   ├── AnalyticsCharts.jsx         [SRC-009: Stat pads & SVG charts]
+│   │   └── ThemeToggle.jsx             [SRC-009: Persistent Light/Dark toggle]
 │   ├── pages/                          [Primary View Components]
-│   │   ├── Login.jsx                   [SRC-002: Authentication demonstration page]
-│   │   └── Dashboard.jsx               [SRC-003: Hotel catalog dashboard page]
+│   │   ├── Login.jsx                   [SRC-002: Fastest 1-click & form login]
+│   │   ├── Dashboard.jsx               [SRC-003: Guest Explore & My Bookings]
+│   │   ├── HotelDetail.jsx             [SRC-006: Hotel detail & direct booking]
+│   │   ├── HotelAdminDashboard.jsx     [SRC-007: Hotel Admin portal]
+│   │   └── SuperAdminDashboard.jsx     [SRC-008: Super Admin control center]
 │   ├── data/                           [Static Demonstration Datasets]
-│   │   └── hotels.json                 [DAT-001: Static sample hotel catalog]
+│   │   └── hotels.json                 [DAT-001: Initial sample hotel catalog]
 │   ├── styles/                         [CSS Stylesheets]
-│   │   ├── index.css                   [SRC-005: Global design tokens and reset]
-│   │   └── App.css                     [SRC-005: Application-wide component styles]
+│   │   ├── index.css                   [SRC-005: Light/dark tokens and base rules]
+│   │   └── App.css                     [SRC-005: Portal, card, chart & table styles]
 │   └── utils/                          [Utility Modules]
-│       └── storage.js                  [DAT-002: Browser localStorage helper utility]
+│       └── storage.js                  [DAT-002: Browser localStorage store]
 ├── tests/                              [Verification & Testing Artifacts]
-│   ├── TEST_CASES.md                   [TST-001: Functional test cases specification]
-│   └── TEST_REPORT.md                  [TST-002: Test execution log & audit report]
+│   ├── TEST_CASES.md                   [TST-001: Functional test cases (TC-01..TC-12)]
+│   └── TEST_REPORT.md                  [TST-002: Build & verification report]
 └── releases/                           [Release Packages & Notes]
-    └── README.md                       [REL-003: Release directory guide]
+    ├── README.md                       [REL-003: Release directory guide]
+    ├── RELEASE_NOTES_v1.0.md           [REL-006: Release v1.0 notes]
+    └── RELEASE_NOTES_v1.1.md           [REL-007: Release v1.1 notes]
 ```
 
-### 7.1 Separation of Existing vs. Planned Artifacts
+### 7.1 Current Artifact Lifecycle Status
 To ensure complete transparency across project milestones:
-- **Existing Artifacts (Governance, Requirements, Design Mockups, & Repo Skeleton):** The core SCM documentation suite (`docs/`), `README.md`, `docs/REQUIREMENTS.md`, `docs/design/UI_NAVIGATION_FLOW.md`, `.gitignore`, `package.json`, `index.html`, initial `src/` skeleton modules, `src/data/hotels.json`, `tests/` templates, and `releases/README.md`.
-- **Planned Artifacts (Scheduled for Later Implementation & Baselines):** Full prototype integration logic, `package-lock.json`, `vite.config.js`, `docs/design/ARCHITECTURE_OVERVIEW.md`, `docs/USER_GUIDE.md`, and completed test execution results. These are mapped to their intended paths and marked as *Planned* with version *Not Yet Established*.
+- **Existing Artifacts (Implemented & Frozen through Baseline `BL2` / Release `v1.1`):** All governance documents (`docs/`), `README.md`, `.gitignore`, `package.json`, `package-lock.json`, `vite.config.js`, `index.html`, all multi-role `src/` modules, `public/images/`, `src/data/hotels.json`, `tests/TEST_CASES.md`, `tests/TEST_REPORT.md`, and `releases/`.
+- **Non-Applicable & Obsolete Items:** `DB-001` (relational database server/SQL scripts) is formally `Not Applicable`, and `DOC-006` (`docs/SCM Selected Tool.pdf`) is retired as `Obsolete` and superseded by `DOC-007` (`docs/SCM_SELECTED_TOOL.md`).
 
 ---
 
@@ -289,44 +310,49 @@ The following table provides the human-readable master inventory of all software
 
 | CI ID | CI Name | Category | Description | Repository Location | Lifecycle Status | Current Version | Responsible Role | Baseline Status |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|
-| **REQ-001** | Software Requirements Specification (SRS) | Requirements | Defines functional requirements for login demo, hotel list dashboard, room booking action, and localStorage persistence. | `docs/REQUIREMENTS.md` | Existing | 1.0.0 | Project Manager / Analyst | Included (BL1) |
-| **DES-001** | UI Navigation Flow and Wireframes | Design | Visual wireframes, page structure layout, and transition flow for login, hotel catalog, and booking modal. | `docs/design/UI_NAVIGATION_FLOW.md` | Existing | 1.0.0 | UI/UX Designer / Developer | Included (BL1) |
-| **DES-002** | Frontend Architecture and State Specification | Design | Defines React component hierarchy, state flow, props contracts, and browser localStorage data management. | `docs/design/ARCHITECTURE_OVERVIEW.md` | Existing | 1.0.0 | Basliel Mesfin Amare | Included (BL2) |
-| **SRC-001** | Application Entry Point and Root Container | Source Code | Application HTML shell, React DOM root mounting, and root application state container. | `index.html`, `src/main.jsx`, `src/App.jsx` | Existing | 1.1.0 | Beimnet Melese Kebede | Included (BL2) |
-| **SRC-002** | Login and Authentication Demonstration Page | Source Code | React component implementing simulated user login, credential validation, and authenticated session state. | `src/pages/Login.jsx` | Existing | 1.0.0 | Basliel Mesfin Amare | Included (BL2) |
-| **SRC-003** | Hotel Catalog Dashboard Page | Source Code | React dashboard displaying hotels, CR-001 search/city filter, availability, booking trigger, and CR-003 saved bookings. | `src/pages/Dashboard.jsx` | Existing | 1.1.0 | Beamlak Dereje Mandefro | Included (BL2) |
-| **SRC-004** | Room Booking Interaction Component | Source Code | Interactive modal capturing guest details, room selection, and CR-002 date validation & live price calculation. | `src/components/BookingModal.jsx` | Existing | 1.1.0 | Betelhem Wondale | Included (BL2) |
-| **SRC-005** | Global Application Stylesheets | Source Code | CSS design tokens, responsive layout rules, form styling, hotel cards, and modal presentation rules. | `src/styles/App.css`, `src/styles/index.css` | Existing | 1.0.0 | Basliel Mesfin Amare | Included (BL2) |
+| **REQ-001** | Software Requirements Specification (SRS) | Requirements | Defines functional requirements for multi-role login, hotel browsing, Hotel Detail booking, admin portals, and localStorage persistence. | `docs/REQUIREMENTS.md` | Existing | 1.1.0 | Project Manager / Analyst | Included (BL2) |
+| **DES-001** | UI Navigation Flow and Wireframes | Design | Visual navigation flows and screen specifications across Login, Guest Portal, Hotel Detail, Hotel Admin, and Super Admin. | `docs/design/UI_NAVIGATION_FLOW.md` | Existing | 1.1.0 | UI/UX Designer / Developer | Included (BL2) |
+| **DES-002** | Frontend Architecture and State Specification | Design | Defines React component hierarchy, multi-role routing, and browser localStorage data architecture. | `docs/design/ARCHITECTURE_OVERVIEW.md` | Existing | 1.1.0 | Basliel Mesfin Amare | Included (BL2) |
+| **SRC-001** | Application Entry Point and Root Router Shell | Source Code | Application HTML shell, React DOM root mounting, and root multi-role session router. | `index.html`, `src/main.jsx`, `src/App.jsx` | Existing | 1.2.0 | Beimnet Melese Kebede | Included (BL2) |
+| **SRC-002** | Login and Fastest Role Authentication Page | Source Code | React component implementing 1-click role login options, form validation, autofill support, and password visibility toggle. | `src/pages/Login.jsx` | Existing | 1.1.0 | Basliel Mesfin Amare | Included (BL2) |
+| **SRC-003** | Guest Hotel Catalog Dashboard Page | Source Code | React dashboard displaying clickable hotel cards, CR-001 search/city/sort controls, and CR-003 saved bookings. | `src/pages/Dashboard.jsx` | Existing | 1.2.0 | Beamlak Dereje Mandefro | Included (BL2) |
+| **SRC-004** | Room Booking Native Modal Dialog Component | Source Code | Accessible native `<dialog>` component supporting room tier selection and CR-002 date validation & live pricing. | `src/components/BookingModal.jsx` | Existing | 1.2.0 | Betelhem Wondale | Included (BL2) |
+| **SRC-005** | Global Design Tokens and Adaptive Stylesheets | Source Code | CSS light/dark color-scheme tokens, hospitality layout styles, charts, and responsive data tables. | `src/styles/App.css`, `src/styles/index.css` | Existing | 1.1.0 | Basliel Mesfin Amare | Included (BL2) |
+| **SRC-006** | Hotel Detail and Direct Reservation Page | Source Code | Dedicated hotel detail page with property showcase, amenities, selectable room tiers, and direct CR-002 booking form. | `src/pages/HotelDetail.jsx` | Existing | 1.0.0 | Beimnet Melese Kebede | Included (BL2) |
+| **SRC-007** | Hotel Admin Portal Page | Source Code | Property-scoped Hotel Admin dashboard featuring revenue charts, hotel bookings management, and live hotel/pricing editor. | `src/pages/HotelAdminDashboard.jsx` | Existing | 1.0.0 | Beimnet Melese Kebede | Included (BL2) |
+| **SRC-008** | Super Admin Control Center Page | Source Code | Platform-wide Super Admin dashboard with analytics charts, who-booked-where hotel filter, and new hotel registration. | `src/pages/SuperAdminDashboard.jsx` | Existing | 1.0.0 | Beimnet Melese Kebede | Included (BL2) |
+| **SRC-009** | Analytics Charts and Theme Toggle Components | Source Code | Reusable KPI stat pads, SVG revenue bar & donut charts, and persistent light/dark ThemeToggle component. | `src/components/AnalyticsCharts.jsx`, `src/components/ThemeToggle.jsx` | Existing | 1.0.0 | Beimnet Melese Kebede | Included (BL2) |
+| **SRC-010** | Luxury Hospitality Photography Assets | Source Code | Bespoke local 16:9 hospitality and hotel exterior photography assets served from `public/images/`. | `public/images/` | Existing | 1.0.0 | Beimnet Melese Kebede | Included (BL2) |
 | **DB-001** | Relational Database Schemas and Migration Scripts | Database Schemas & Scripts | Production SQL DDL/DML scripts and database schemas. Evaluated as Not Applicable: project scope is strictly client-side React with localStorage. | Not Applicable | Not Applicable | Not Applicable | Database Administrator | Not Applicable |
-| **DAT-001** | Sample Hotel Catalog Dataset | Data-related Artifacts | Static JSON dataset containing demonstration hotels, room types, pricing, amenities, and availability. | `src/data/hotels.json` | Existing | 1.1.0 | Beamlak Dereje Mandefro | Included (BL2) |
-| **DAT-002** | Browser LocalStorage Booking Schema Specification | Data-related Artifacts | JavaScript utility module defining CRUD operations (get, save, delete) for demonstration booking records in localStorage. | `src/utils/storage.js` | Existing | 1.1.0 | Betelhem Wondale | Included (BL2) |
-| **TST-001** | Functional Test Cases Specification | Test Cases & Reports | Test scenarios (`TC-01`–`TC-08`) covering login demo, hotel catalog, CR-001 filtering, CR-002 validation, and CR-003 persistence. | `tests/TEST_CASES.md` | Existing | 1.1.0 | Betelhem Wondale | Included (BL2) |
-| **TST-002** | Test Execution Log and Verification Report | Test Cases & Reports | Test execution logs, pass/fail verification results, defect tracking records, and Baseline BL2 sign-offs. | `tests/TEST_REPORT.md` | Existing | 1.1.0 | Betelhem Wondale | Included (BL2) |
+| **DAT-001** | Sample Hotel Catalog Dataset | Data-related Artifacts | Static JSON dataset containing demonstration hotels, locations, descriptions, ratings, room tiers, and imagery paths. | `src/data/hotels.json` | Existing | 1.2.0 | Beamlak Dereje Mandefro | Included (BL2) |
+| **DAT-002** | Browser LocalStorage Store and Seed Utility | Data-related Artifacts | JavaScript store managing live hotels, seeded bookings CRUD, booking statuses, and multi-role sessions in localStorage. | `src/utils/storage.js` | Existing | 1.2.0 | Betelhem Wondale | Included (BL2) |
+| **TST-001** | Functional Test Cases Specification | Test Cases & Reports | Test scenarios (`TC-01`–`TC-12`) covering login, Hotel Detail booking, `CR-001`–`CR-003`, Hotel Admin, and Super Admin. | `tests/TEST_CASES.md` | Existing | 1.2.0 | Betelhem Wondale | Included (BL2) |
+| **TST-002** | Test Execution Log and Verification Report | Test Cases & Reports | Test execution logs, Vite production build verification (`41 modules`), and Baseline BL2 verification sign-offs. | `tests/TEST_REPORT.md` | Existing | 1.2.0 | Betelhem Wondale | Included (BL2) |
 | **CFG-001** | Node.js Package Manifest | Configuration Files | NPM package configuration defining project metadata, build scripts (`dev`, `build`, `preview`), and React/Vite dependencies. | `package.json` | Existing | 1.1.0 | Beimnet Melese Kebede | Included (BL2) |
-| **CFG-002** | Dependency Lockfile | Configuration Files | Deterministic lockfile generated locally on `npm install`. | `package-lock.json` | Planned | Not Yet Established | Configuration Manager | Pending |
+| **CFG-002** | Dependency Lockfile | Configuration Files | Deterministic dependency lockfile recording exact resolved dependency versions and integrity hashes. | `package-lock.json` | Existing | 1.1.0 | Configuration Manager | Included (BL2) |
 | **CFG-003** | Git Version Control Ignore Rules | Configuration Files | Ignore filters preventing tracking of `node_modules`, build outputs, handoff exports, and IDE settings. | `.gitignore` | Existing | 1.1.0 | Beimnet Melese Kebede | Included (BL2) |
 | **CFG-004** | Frontend Bundler Build Configuration | Configuration Files | Vite configuration file enabling React JSX compilation and dev/production build pipelines. | `vite.config.js` | Existing | 1.0.0 | Beimnet Melese Kebede | Included (BL2) |
-| **DOC-001** | Project README and Setup Guide | User Documentation | Project introduction, Group 7 member details, repository structure, and SCM links. | `README.md` | Existing | 1.1.0 | Project Manager / Writer | Included (BL1) |
-| **DOC-002** | Prototype User and Demonstration Guide | User Documentation | Comprehensive user guide walking instructors and evaluators through testing login, hotel filtering, and room booking. | `docs/USER_GUIDE.md` | Existing | 1.0.0 | Beamlak Dereje Mandefro | Included (BL2) |
+| **DOC-001** | Project README and Setup Guide | User Documentation | Project introduction, Group 7 member details, repository structure, and SCM links. | `README.md` | Existing | 1.2.0 | Project Manager / Writer | Included (BL2) |
+| **DOC-002** | Prototype User and Demonstration Guide | User Documentation | Comprehensive user guide walking evaluators through multi-role login, Hotel Detail booking, and admin portals. | `docs/USER_GUIDE.md` | Existing | 1.1.0 | Beamlak Dereje Mandefro | Included (BL2) |
 | **DOC-003** | Software Configuration Management Plan (SCMP) | SCM Documentation | Primary SCM governing standard defining CM organization, procedures, baseline schedule, change control, and audits. | `docs/SCMP.md` | Existing | 1.1.0 | Configuration Manager | Included (BL1) |
-| **DOC-004** | Configuration Identification Document | SCM Documentation | Official specification of CI identification criteria, categories, storage layout, tracking, and baseline mechanisms. | `docs/CONFIGURATION_IDENTIFICATION.md` | Existing | 1.2.0 | Configuration Manager | Included (BL2) |
+| **DOC-004** | Configuration Identification Document | SCM Documentation | Official specification of CI identification criteria, categories, storage layout, tracking, and baseline mechanisms. | `docs/CONFIGURATION_IDENTIFICATION.md` | Existing | 1.3.0 | Configuration Manager | Included (BL2) |
 | **DOC-005** | CI Naming Conventions and Versioning Standards | SCM Documentation | Formal rules governing CI identifier formats, file/folder naming, semantic versioning, Git branch workflows, and commit messages. | `docs/CI_NAMING_CONVENTIONS.md` | Existing | 1.0.0 | Configuration Manager | Included (BL1) |
 | **DOC-006** | SCM Selected Tool Identification and Demonstration Report (PDF) | SCM Documentation | Retired binary PDF superseded by `docs/SCM_SELECTED_TOOL.md` (`DOC-007`) to maintain a single source of truth and enable Git diff tracking. | `docs/SCM Selected Tool.pdf` (Removed) | Obsolete | 1.0.0 | Configuration Manager / Group 7 | Not Applicable |
 | **DOC-007** | SCM Selected Tool Identification and Demonstration Report | SCM Documentation | Group 7 report identifying and demonstrating selected SCM tools (Git, GitHub, Jira, GitHub Actions) in version-trackable Markdown. | `docs/SCM_SELECTED_TOOL.md` | Existing | 1.0.0 | Configuration Manager / Group 7 | Included (BL1) |
 | **DOC-008** | Change Request (CR) Form Template | SCM Documentation | Standard Change Request form template capturing CR metadata, impact analysis, CCB decisions, and sign-off. | `docs/CHANGE_REQUEST_FORM.md` | Existing | 1.0.0 | Beimnet Melese Kebede | Included (BL2) |
 | **DOC-009** | Change Request CR-001 (Hotel Search & City Filter) | SCM Documentation | Approved CR adding real-time hotel search and city filter controls on the Hotel Catalog Dashboard. | `docs/change-requests/CR-001.md` | Existing | 1.0.0 | Basliel Mesfin Amare | Included (BL2) |
-| **DOC-010** | Change Request CR-002 (Booking Date Validation & Total) | SCM Documentation | Approved CR adding check-in/out date validation and live nights × rate price calculation in BookingModal. | `docs/change-requests/CR-002.md` | Existing | 1.0.0 | Beamlak Dereje Mandefro | Included (BL2) |
+| **DOC-010** | Change Request CR-002 (Booking Date Validation & Total) | SCM Documentation | Approved CR adding check-in/out date validation and live nights × rate price calculation. | `docs/change-requests/CR-002.md` | Existing | 1.0.0 | Beamlak Dereje Mandefro | Included (BL2) |
 | **DOC-011** | Change Request CR-003 (Booking Cancel & Persistence) | SCM Documentation | Approved CR adding `localStorage` deleteBooking action and booking cancellation UI on the Dashboard. | `docs/change-requests/CR-003.md` | Existing | 1.0.0 | Betelhem Wondale | Included (BL2) |
 | **DOC-012** | Master Change Log | SCM Documentation | Centralized change log tracking status, approvals, affected CIs, and target releases for `CR-001`–`CR-003`. | `docs/CHANGE_LOG.md` | Existing | 1.0.0 | Beamlak Dereje Mandefro | Included (BL2) |
-| **DOC-013** | Configuration Audit Report (PCA and FCA) | SCM Documentation | 2–3 page Physical Configuration Audit (PCA) and Functional Configuration Audit (FCA) report verifying compliance. | `docs/CONFIGURATION_AUDIT_REPORT.md` | Existing | 1.1.0 | Betelhem Wondale | Included (BL2) |
-| **DOC-014** | Final Project Report | SCM Documentation | Concise final project report summarizing Objectives 1–7, Deliverables 1–7, team roles, and lessons learned. | `docs/FINAL_PROJECT_REPORT.md` | Existing | 1.0.0 | Configuration Manager / Group 7 | Included (BL2) |
+| **DOC-013** | Configuration Audit Report (PCA and FCA) | SCM Documentation | 2–3 page Physical Configuration Audit (PCA) and Functional Configuration Audit (FCA) report verifying compliance. | `docs/CONFIGURATION_AUDIT_REPORT.md` | Existing | 1.2.0 | Betelhem Wondale | Included (BL2) |
+| **DOC-014** | Final Project Report | SCM Documentation | Concise final project report summarizing Objectives 1–7, Deliverables 1–7, team roles, and lessons learned. | `docs/FINAL_PROJECT_REPORT.md` | Existing | 1.1.0 | Configuration Manager / Group 7 | Included (BL2) |
 | **REL-001** | Initial Project Configuration Baseline Record | Release & Baseline Records | Formal record establishing initial SCM Baseline BL-001 (`ci-baseline-v1.0`). | `docs/INITIAL_CONFIGURATION_BASELINE.md` | Existing | 1.0.0 | Configuration Manager / PM | Included (BL1) |
-| **REL-002** | Configuration Item Inventory Register | Release & Baseline Records | Controlled master inventory CSV register listing all identified configuration items, locations, lifecycle states, and baselines. | `docs/CI_INVENTORY.csv` | Existing | 1.3.0 | Configuration Manager | Included (BL2) |
+| **REL-002** | Configuration Item Inventory Register | Release & Baseline Records | Controlled master inventory CSV register listing all identified configuration items, locations, lifecycle states, and baselines. | `docs/CI_INVENTORY.csv` | Existing | 1.4.0 | Configuration Manager | Included (BL2) |
 | **REL-003** | Releases Directory Guide | Release & Baseline Records | Directory guide reserving `/releases` for Release v1.0 and Release v1.1 packages and release notes. | `releases/README.md` | Existing | 1.0.0 | Configuration Manager | Included (BL1) |
 | **REL-004** | Baseline 1 Record (BL1) | Release & Baseline Records | One-page Baseline 1 record documenting repository setup, initial documentation, and CI list freeze. | `docs/baselines/BASELINE_BL1_RECORD.md` | Existing | 1.0.0 | Beimnet Melese Kebede | Included (BL1) |
-| **REL-005** | Baseline 2 Record (BL2) | Release & Baseline Records | One-page Baseline 2 record documenting working React prototype integration and `CR-001`–`CR-003` fixes. | `docs/baselines/BASELINE_BL2_RECORD.md` | Existing | 1.0.0 | Betelhem Wondale | Included (BL2) |
+| **REL-005** | Baseline 2 Record (BL2) | Release & Baseline Records | One-page Baseline 2 record documenting multi-role React prototype integration and `CR-001`–`CR-003` fixes. | `docs/baselines/BASELINE_BL2_RECORD.md` | Existing | 1.1.0 | Betelhem Wondale | Included (BL2) |
 | **REL-006** | Release v1.0 Release Notes | Release & Baseline Records | Release notes for Release `v1.0` covering the initial working hotel booking prototype. | `releases/RELEASE_NOTES_v1.0.md` | Existing | 1.0.0 | Basliel Mesfin Amare | Included (BL2) |
-| **REL-007** | Release v1.1 Release Notes | Release & Baseline Records | Release notes for Release `v1.1` documenting enhancements and fixes delivered by `CR-001`–`CR-003`. | `releases/RELEASE_NOTES_v1.1.md` | Existing | 1.0.0 | Beamlak Dereje Mandefro | Included (BL2) |
+| **REL-007** | Release v1.1 Release Notes | Release & Baseline Records | Release notes for Release `v1.1` documenting multi-role enhancements and fixes delivered by `CR-001`–`CR-003`. | `releases/RELEASE_NOTES_v1.1.md` | Existing | 1.1.0 | Beamlak Dereje Mandefro | Included (BL2) |
 
 ---
 

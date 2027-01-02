@@ -1,95 +1,42 @@
-# UI Mockups and Navigation Flow
+# UI Navigation Flow and Screen Architecture
 
 **Project Title:** Design and Development of a Multi-Hotel Booking and Management Platform  
 **Course:** Software Configuration Management (SCM) – AASTU, Department of Software Engineering  
 **Group:** Group 7  
 **Configuration Item ID:** `DES-001`  
-**Version:** 1.0.0  
-**Date:** December 5, 2026  
+**Version:** 1.1.0  
+**Date:** January 2, 2027  
 **Owner:** UI/UX Designer / Frontend Developer  
 
 ---
 
-## 1. Navigation Flow
-
-The prototype contains three primary user views connected in a linear demonstration flow:
+## 1. Multi-Role Navigation Flow
 
 ```mermaid
-flowchart LR
-    A["Login Page<br/>(src/pages/Login.jsx)"] -->|"Valid Demo Credentials"| B["Hotel Catalog Dashboard<br/>(src/pages/Dashboard.jsx)"]
-    B -->|"Click 'Book Room'"| C["Room Booking Modal<br/>(src/components/BookingModal.jsx)"]
-    C -->|"Submit Booking -> Save to localStorage"| B
-    C -->|"Cancel / Close"| B
-    B -->|"Click 'Logout'"| A
+flowchart TD
+    L["Login Page (src/pages/Login.jsx)<br/>1-Click Role Buttons + Email/Password Form"]
+    L -->|"Guest Role"| G["Guest Portal (src/pages/Dashboard.jsx)<br/>Explore Grid + CR-001 Filter + My Bookings"]
+    G -->|"Click any Hotel Card"| HD["Hotel Detail Page (src/pages/HotelDetail.jsx)<br/>Room Tiers + Direct Booking Form (CR-002)"]
+    HD -->|"Confirm Booking -> Save to localStorage"| G
+    L -->|"Hotel Admin Role"| HA["Hotel Admin Portal (src/pages/HotelAdminDashboard.jsx)<br/>Revenue Charts | Hotel Bookings | Edit Hotel Info"]
+    L -->|"Super Admin Role"| SA["Super Admin Center (src/pages/SuperAdminDashboard.jsx)<br/>Platform Analytics | Who Booked Where | Register Hotel"]
 ```
 
 ---
 
-## 2. Screen Mockups (Wireframes)
+## 2. Core Screens Overview
 
-### 2.1 Screen 1: Login / Authentication Demonstration Page (`SRC-002`)
+### 2.1 Login & Fastest Access (`SRC-002`)
+- Split-screen layout pairing luxury lobby photography (`public/images/hero-lobby.jpg`) with a high-contrast Sign-In card.
+- Top section features three **1-Click Role Login** buttons (**Guest Explorer**, **Hotel Admin**, **Super Admin**) above the standard email/password form.
 
-```text
-+-----------------------------------------------------------------------+
-|  MULTI-HOTEL BOOKING PLATFORM                        [Demo Mode]      |
-+-----------------------------------------------------------------------+
-|                                                                       |
-|               +---------------------------------------+               |
-|               |           Welcome Back                |               |
-|               |  Sign in to browse hotels & book      |               |
-|               |                                       |               |
-|               |  Email / Username:                    |               |
-|               |  [ guest@aastu-hotel.edu           ]  |               |
-|               |                                       |               |
-|               |  Password:                            |               |
-|               |  [ ********                        ]  |               |
-|               |                                       |               |
-|               |  [           Sign In               ]  |               |
-|               |                                       |               |
-|               |  * Academic demo login (no backend)   |               |
-|               +---------------------------------------+               |
-|                                                                       |
-+-----------------------------------------------------------------------+
-```
+### 2.2 Guest Explore & Hotel Detail (`SRC-003`, `SRC-006`)
+- **Explore Hotels:** Sticky navigation bar with **Explore Hotels** / **My Bookings** tabs, Light/Dark `ThemeToggle`, hero banner, CR-001 search/city/sort toolbar, and clickable `16:9` hotel cards.
+- **Hotel Detail Page:** Opens when clicking any hotel card; presents full description, check-in highlights, amenities, selectable room tier cards, and a sticky **Reserve a Room** calculator (`nights × pricePerNight`).
 
-### 2.2 Screen 2: Hotel Catalog Dashboard (`SRC-003`)
-
-```text
-+-----------------------------------------------------------------------+
-|  MULTI-HOTEL BOOKING PLATFORM          Signed in: guest   [ Logout ]  |
-+-----------------------------------------------------------------------+
-|  Search Hotels: [ Filter by name or city...        ]   Bookings (1)   |
-+-----------------------------------------------------------------------+
-|  +-----------------------------+   +-----------------------------+    |
-|  | Skylight Grand Hotel        |   | Kuriftu Resort & Spa        |    |
-|  | Addis Ababa | ★ 4.8         |   | Bishoftu    | ★ 4.7         |    |
-|  | Rooms: Standard, Deluxe     |   | Rooms: Lake View, Suite     |    |
-|  | From $120 / night           |   | From $150 / night           |    |
-|  | Status: Available           |   | Status: Available           |    |
-|  |               [ Book Room ] |   |               [ Book Room ] |    |
-|  +-----------------------------+   +-----------------------------+    |
-|                                                                       |
-|  My Saved Bookings (localStorage):                                    |
-|  - Skylight Grand Hotel | Deluxe | 2026-12-10 to 2026-12-12 | Saved   |
-+-----------------------------------------------------------------------+
-```
-
-### 2.3 Screen 3: Room Booking Modal (`SRC-004`)
-
-```text
-+-------------------------------------------------------+
-|  Book a Room — Skylight Grand Hotel             [ X ] |
-+-------------------------------------------------------+
-|  Guest Name:    [ Abebe Kebede                     ]  |
-|  Room Type:     [ Deluxe ($180/night)          v   ]  |
-|  Check-in:      [ 2026-12-10 ]                        |
-|  Check-out:     [ 2026-12-12 ]                        |
-|                                                       |
-|  Estimated Total: $360 (2 nights)                     |
-|                                                       |
-|                    [ Cancel ]   [ Confirm Booking ]   |
-+-------------------------------------------------------+
-```
+### 2.3 Hotel Admin & Super Admin Portals (`SRC-007`, `SRC-008`, `SRC-009`)
+- **Hotel Admin:** Assigned strictly to their managed property (`Skylight Grand Hotel`); features 4 KPI stat pads, 6-month revenue bar chart, room-tier donut chart, bookings management table, and live hotel/room pricing editor.
+- **Super Admin:** Platform-wide KPI stat pads (Revenue, Hotels, Users, Avg Rating), Revenue-by-Hotel bar chart, City distribution donut chart, "Who Booked Where" table filterable by hotel, and **+ Register Hotel** form.
 
 ---
 
@@ -97,4 +44,5 @@ flowchart LR
 
 | Version | Date | Author / Role | Summary of Changes |
 |:---|:---|:---|:---|
-| 1.0.0 | December 5, 2026 | UI/UX Designer / Developer | Initial UI navigation flow and wireframe mockups created for Deliverable 2 & 3. |
+| 1.0.0 | December 5, 2026 | UI/UX Designer / Developer | Initial UI navigation flow and wireframes. |
+| 1.1.0 | January 2, 2027 | Configuration Manager / Developer | Updated for Hotel Detail page, 1-click multi-role login, Hotel Admin, and Super Admin portals. |
